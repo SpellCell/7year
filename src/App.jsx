@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, CalendarHeart, CloudRain, Flower2, Heart, Leaf, Music2, Pause, Play, Snowflake, Sparkles, Sun, Volume2, X } from 'lucide-react';
 import { chapters, littleWords, seasonDefinitions } from './data.js';
