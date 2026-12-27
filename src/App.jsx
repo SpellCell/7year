@@ -167,7 +167,7 @@ export default function App() {
         <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(audioRef.current)audioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
       </div>
     </aside>
-    <nav className="top-nav"><a href="#home" className="brand-mark"><span>♡</span> 7 years of us</a><a className="music-toggle" href="#music-player"><Music2 size={15}/><span>Our song</span></a></nav>
+    <nav className="top-nav"><a href="#home" className="brand-mark"><span>♡</span> 7 years of us</a></nav>
     <section className="hero" id="home">
       <motion.div className="orbit orbit-one" animate={{rotate:360}} transition={{duration:55,repeat:Infinity,ease:'linear'}}/>
       <motion.div className="orbit orbit-two" animate={{rotate:-360}} transition={{duration:72,repeat:Infinity,ease:'linear'}}/>
