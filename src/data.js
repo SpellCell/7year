@@ -2,7 +2,8 @@ export const startDate = new Date(2019, 11, 28, 0, 0, 0);
 
 export const littleWords = [
   'hmm', 'nhi', 'thik hai', 'bhul gye', 'nhi', 'ok', 'bye',
-  'tum', 'hum', 'jii', 'gud', 'hm', 'kuchh ni', 'koi nhi'
+  'tum', 'hum', 'jii', 'gud', 'hm', 'kuchh ni', 'koi nhi',
+  'buchki', 'ledhi', 'Ratu'
 ];
 
 export const chapters = [
