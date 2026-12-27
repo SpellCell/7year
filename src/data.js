@@ -35,7 +35,7 @@ export const chapters = [
     number: '02',
     title: 'Our Little Secret',
     subtitle: 'A world inside a phone',
-    body: 'Then came those strange COVID days. The world had slowed down, but somehow our conversations found their way through. Messages from your brother’s phone, keeping things hidden, waiting for a chance to talk — tiny moments that became huge memories for me.',
+    body: 'Then came those strange COVID days. The world had slowed down, but somehow our little world kept finding ways to stay alive. The cleverness we used to hide it all from everyone still makes me smile — the secret messages, the careful timing, the little plans, and how we somehow managed to stay one step ahead. We thought we were so clever, and honestly, those tiny secret missions became some of my favourite memories. And there is still one little wish tucked away in my heart: I always wanted to play Holi with you at school, in our school uniforms, stealing colours and laughter between classes. Somehow that scene never happened, and it is still a dream. Maybe one day we will get our own version of it.',
     note: 'Even a little message could make a whole day.'
   },
   {
