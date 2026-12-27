@@ -3,7 +3,7 @@ export const startDate = new Date(2019, 11, 28, 0, 0, 0);
 export const littleWords = [
   'hmm', 'nhi', 'thik hai', 'bhul gye', 'nhi', 'ok', 'bye',
   'tum', 'hum', 'jii', 'gud', 'hm', 'kuchh ni', 'koi nhi',
-  'buchki', 'ledhi', 'Ratu'
+  'buchki', 'ledhi', 'Ratu', 'so jaye', 'offline'
 ];
 
 export const littleWordMeanings = {
@@ -18,7 +18,9 @@ export const littleWordMeanings = {
   'kuchh ni': 'kabhi toh kuchh kr lo',
   buchki: 'for your tiny nose',
   ledhi: 'because you are dumb',
-  Ratu: 'because you are a cutie'
+  Ratu: 'because you are a cutie',
+  'so jaye': 'kumbh karan ki maa',
+  offline: 'the lyf we want'
 };
 
 export const chapters = [
