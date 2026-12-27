@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, CalendarHeart, CloudRain, Flower2, Heart, Leaf, Music2, Pause, Play, Snowflake, Sparkles, Sun, Volume2, X } from 'lucide-react';
 import { chapters, littleWords, littleWordMeanings, seasonDefinitions } from './data.js';
@@ -102,7 +102,13 @@ export default function App() {
   const [playing,setPlaying]=useState(false);
   const [volume,setVolume]=useState(0.72);
   const [currentTime,setCurrentTime]=useState(0);
-  const [duration,setDuration]=useState(60);
+  const [duration,setDuration]=useState(0);
+  useEffect(()=>{
+    const audio=audioRef.current;
+    if(!audio) return;
+    audio.volume=volume;
+    audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));
+  },[]);
   const toggleMusic=async()=>{
     const audio=audioRef.current;
     if(!audio) return;
@@ -119,7 +125,7 @@ export default function App() {
         <span className="disc-play-icon">{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</span>
       </button>
       <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP TO PLAY'}</b></div><strong>Zaalima</strong><small>Arijit Singh · full song</small>
-        <div className="track-line"><span style={{width:(duration?currentTime/duration*100:0)+'%'}}/></div>
+        <input className="seek-control" aria-label="Seek through song" type="range" min="0" max={duration||0} step="0.1" value={Math.min(currentTime,duration||0)} disabled={!duration} onChange={e=>{const next=Number(e.target.value);setCurrentTime(next);if(audioRef.current)audioRef.current.currentTime=next;}}/>
         <div className="track-time"><span>{Math.floor(currentTime/60)}:{String(Math.floor(currentTime%60)).padStart(2,'0')}</span><span>{Math.floor(duration/60)}:{String(Math.floor(duration%60)).padStart(2,'0')}</span></div>
         <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(audioRef.current)audioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
       </div>
