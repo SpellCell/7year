@@ -103,6 +103,27 @@ export default function App() {
   const [volume,setVolume]=useState(0.72);
   const [currentTime,setCurrentTime]=useState(0);
   const [duration,setDuration]=useState(0);
+  const [playerPosition,setPlayerPosition]=useState(null);
+  const dragState=useRef(null);
+  const startPlayerDrag=(event)=>{
+    if(event.target.closest('button,input,label,a')) return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    dragState.current={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left,top:rect.top,moved:false};
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const movePlayerDrag=(event)=>{
+    const drag=dragState.current;
+    if(!drag || drag.pointerId!==event.pointerId) return;
+    if(Math.abs(event.clientX-drag.startX)+Math.abs(event.clientY-drag.startY)>3) drag.moved=true;
+    if(!drag.moved) return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    const left=Math.max(0,Math.min(window.innerWidth-rect.width,drag.left+event.clientX-drag.startX));
+    const top=Math.max(0,Math.min(window.innerHeight-rect.height,drag.top+event.clientY-drag.startY));
+    setPlayerPosition({left,top});
+  };
+  const stopPlayerDrag=(event)=>{
+    if(dragState.current?.pointerId===event.pointerId) dragState.current=null;
+  };
   useEffect(()=>{
     const audio=audioRef.current;
     if(!audio) return;
@@ -135,7 +156,7 @@ export default function App() {
   return <main className="app-shell">
     <Starfield/>
     <audio ref={audioRef} src="/music/zaalima-full.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
-    <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Zaalima music player">
+    <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Zaalima music player" style={playerPosition?{left:playerPosition.left,top:playerPosition.top,right:'auto',bottom:'auto'}:undefined} onPointerDown={startPlayerDrag} onPointerMove={movePlayerDrag} onPointerUp={stopPlayerDrag} onPointerCancel={stopPlayerDrag}>
       <button className="disc-button" onClick={toggleMusic} aria-label={playing?'Pause Zaalima':'Play Zaalima'}>
         <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label"><img src="/music/cropped_circle_image.png" alt="Our Zaalima record cover"/></span></span>
         <span className="disc-play-icon">{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</span>
