@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, CalendarHeart, CloudRain, Flower2, Heart, Leaf, Music2, Pause, Play, Snowflake, Sparkles, Sun, Volume2, X } from 'lucide-react';
-import { chapters, littleWords, seasonDefinitions } from './data.js';
+import { chapters, littleWords, littleWordMeanings, seasonDefinitions } from './data.js';
 import { useRelationshipTime } from './hooks.js';
 
 const icons = { snowflake: Snowflake, flower: Flower2, sun: Sun, 'cloud-rain': CloudRain, leaf: Leaf };
@@ -63,7 +63,7 @@ function HeartWords() {
           {littleWords.map((word,i)=><motion.button key={word+i} className={'heart-word '+(active===i?'selected':'')} onClick={()=>setActive(active===i?null:i)} whileHover={{scale:1.14}} whileTap={{scale:.88}} animate={{y:[0,i%2?-4:4,0]}} transition={{duration:2.6+i%3,repeat:Infinity,delay:i*.1}}>{word}</motion.button>)}
         </div>
       </motion.div>
-      <AnimatePresence mode="wait">{active!==null&&<motion.div className="word-whisper" key={active} initial={{opacity:0,y:8,scale:.94}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-5}}><Sparkles size={14}/><span>{littleWords[active]} — a tiny word, a whole memory.</span></motion.div>}</AnimatePresence>
+      <AnimatePresence mode="wait">{active!==null&&<motion.div className="word-whisper" key={active} initial={{opacity:0,y:8,scale:.94}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-5}}><Sparkles size={14}/><span>{littleWords[active]} — {littleWordMeanings[littleWords[active]] || 'a tiny word, a whole memory.'}</span></motion.div>}</AnimatePresence>
       <span className="heart-hint">made of a thousand little conversations</span>
     </div>
   </section>;
