@@ -7,6 +7,15 @@ export const littleWords = [
 ];
 
 export const littleWordMeanings = {
+  hmm: 'ur mother tongue',
+  nhi: 'ur moto',
+  'thik hai': 'coz all is thik hai',
+  'bhul gye': 'ledhi sbb toh bhul jaati',
+  ok: 'not okkkk!',
+  bye: 'never wanna say bye',
+  jii: 'ratna ji',
+  gud: 'sometimes it\'s gud',
+  'kuchh ni': 'kabhi toh kuchh kr lo',
   buchki: 'for your tiny nose',
   ledhi: 'because you are dumb',
   Ratu: 'because you are a cutie'
