@@ -60,7 +60,11 @@ function HeartWords() {
           <path d="M54 112 C57 83 68 67 86 59" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="3" strokeLinecap="round"/>
         </svg>
         <div className="word-cloud">
-          {littleWords.map((word,i)=><motion.button key={word+i} className={'heart-word '+(active===i?'selected':'')} onClick={()=>setActive(active===i?null:i)} whileHover={{scale:1.14}} whileTap={{scale:.88}} animate={{y:[0,i%2?-4:4,0]}} transition={{duration:2.6+i%3,repeat:Infinity,delay:i*.1}}>{word}</motion.button>)}
+          {littleWords.map((word,i)=>{
+            const row = i < 2 ? 1 : i < 7 ? 2 : i < 12 ? 3 : i < 16 ? 4 : 5;
+            const col = i < 2 ? (i === 0 ? 1 : 5) : i < 7 ? i - 1 : i < 12 ? i - 6 : i < 16 ? i - 10 : i - 14;
+            return <motion.button key={word+i} style={{gridColumn:col,gridRow:row}} className={'heart-word '+(active===i?'selected':'')} onClick={()=>setActive(active===i?null:i)} whileHover={{scale:1.1}} whileTap={{scale:.9}} animate={{y:[0,i%2?-2:2,0]}} transition={{duration:2.6+i%3,repeat:Infinity,delay:i*.1}}>{word}</motion.button>;
+          })}
         </div>
       </motion.div>
       <AnimatePresence mode="wait">{active!==null&&<motion.div className="word-whisper" key={active} initial={{opacity:0,y:8,scale:.94}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-5}}><Sparkles size={14}/><span>{littleWords[active]} — {littleWordMeanings[littleWords[active]] || 'a tiny word, a whole memory.'}</span></motion.div>}</AnimatePresence>
