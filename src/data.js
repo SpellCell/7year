@@ -49,7 +49,7 @@ export const chapters = [
     number: '04',
     title: 'The Rest of Our Story',
     subtitle: 'Seven years, and still choosing you',
-    body: 'I do not know every detail of what the future will look like. But I know I want to keep discovering it with you — the big milestones, the silly arguments, the quiet evenings, the ordinary days, and all the little things we have not experienced yet. And now I have one tiny request for my future wife: please be kind enough to approve a few in-person meetings too. I promise I'll submit the application well in advance, with all the necessary documents. 😂❤️',
+    body: 'I do not know every detail of what the future will look like. But I know I want to keep discovering it with you — the big milestones, the silly arguments, the quiet evenings, the ordinary days, and all the little things we have not experienced yet. And now I have one tiny request for my future wife: please be kind enough to approve a few in-person meetings too. I promise I\'ll submit the application well in advance, with all the necessary documents. 😂❤️',
     note: 'My favourite part is that our story is still being written.'
   }
 ];
