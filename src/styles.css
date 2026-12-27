@@ -26,7 +26,7 @@
 .disc-play-icon{position:absolute;right:-2px;bottom:0;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;color:#26213f;background:#e5dafa;border:2px solid #252344;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .is-playing .disc-art{animation:disc-spin 5s linear infinite}@keyframes disc-spin{to{transform:rotate(360deg)}}
 .disc-details{min-width:0;flex:1;display:flex;flex-direction:column}
-.disc-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#b6c9e9;font-size:7px;letter-spacing:.15em}
+.disc-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:#b6c9e9;font-size:7px;letter-spacing:.15em}
 .disc-heading b{font-size:6px;color:#bdaeff;font-weight:600}
 .disc-details>strong{font:500 19px 'Playfair Display',serif;color:#f5edff;margin-top:3px}
 .disc-details>small{font-size:8px;color:#aaa8c9}
