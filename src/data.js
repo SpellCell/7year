@@ -42,7 +42,7 @@ export const chapters = [
     number: '03',
     title: 'Miles Apart, Hearts Together',
     subtitle: 'Different places, the same us',
-    body: 'College brought its own routines, responsibilities, and distance. We could not always be there at the exact moment we wanted to be. Some days were difficult. Some conversations were short. But through the waiting and missing, we kept finding our way back to each other.',
+    body: 'Then life took me to another state, and suddenly loving you meant learning how to live with miles between us. Different places, different routines, and days when all I wanted was to be right beside you. But every mile was never a wall between us; it was just another link in the chain that kept connecting you to me. No matter how far I went, you were still part of every day, every thought, and every little plan. Distance changed where I was, but it never changed where my heart belonged.',
     note: 'Distance changed the routine, not the meaning.'
   },
   {
