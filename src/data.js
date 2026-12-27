@@ -42,7 +42,7 @@ export const chapters = [
     number: '03',
     title: 'Miles Apart, Hearts Together',
     subtitle: 'Different places, the same us',
-    body: 'Then life took me to another state, and suddenly loving you meant learning how to live with miles between us. Different places, different routines, and days when all I wanted was to be right beside you. But every mile was never a wall between us; it was just another link in the chain that kept connecting you to me. No matter how far I went, you were still part of every day, every thought, and every little plan. Distance changed where I was, but it never changed where my heart belonged.',
+    body: 'Then life took me to another state, and suddenly loving you meant learning how to live with miles between us. Different places, different routines, and days when all I wanted was to be right beside you. But every mile was never a wall between us; it was just another link in the chain that kept connecting you to me. No matter how far I went, you were still part of every day, every thought, and every little plan. Distance changed where I was, but it never changed where my heart belonged. And now I have one tiny request for my future wife: please be kind enough to approve a few in-person meetings too. I promise I'll submit the application well in advance, with all the necessary documents. 😂❤️',
     note: 'Distance changed the routine, not the meaning.'
   },
   {
