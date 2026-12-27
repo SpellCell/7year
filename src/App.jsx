@@ -1,0 +1,126 @@
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDown, ArrowLeft, ArrowRight, CalendarHeart, CloudRain, Flower2, Heart, Leaf, Music2, Pause, Play, Snowflake, Sparkles, Sun, Volume2, X } from 'lucide-react';
+import { chapters, littleWords, seasonDefinitions } from './data.js';
+import { useRelationshipTime } from './hooks.js';
+
+const icons = { snowflake: Snowflake, flower: Flower2, sun: Sun, 'cloud-rain': CloudRain, leaf: Leaf };
+const stars = Array.from({ length: 46 }, (_, i) => ({ id:i, x:(i*37.7+8)%100, y:(i*61.3+5)%100, delay:(i%9)*.4, size:i%6===0?3:2 }));
+
+function Starfield() {
+  return <div className="starfield" aria-hidden="true">
+    {stars.map(s => <i key={s.id} className="star" style={{left:s.x+'%',top:s.y+'%',animationDelay:s.delay+'s',width:s.size,height:s.size}} />)}
+    <div className="aurora aurora-a"/><div className="aurora aurora-b"/>
+    <div className="cloud cloud-a"/><div className="cloud cloud-b"/>
+  </div>;
+}
+
+function TimerSection() {
+  const t = useRelationshipTime();
+  return <section className="section" id="time">
+    <div className="section-heading">
+      <span className="eyebrow">A little measure of forever</span>
+      <h2>Look how far <em>we’ve come.</em></h2>
+      <p>Every second since the day our story began.</p>
+    </div>
+    <motion.div className="glass-card elapsed-card" initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true}}>
+      <div className="card-kicker"><CalendarHeart size={15}/> SINCE 28 DECEMBER 2019</div>
+      <div className="duration">
+        <div><strong>{t.years}</strong><span>years</span></div><b>·</b>
+        <div><strong>{t.months}</strong><span>months</span></div><b>·</b>
+        <div><strong>{t.days}</strong><span>days</span></div>
+      </div>
+      <div className="live-clock"><span>{t.totalDays.toLocaleString()} days</span><i>·</i><span>{t.totalHours.toLocaleString()} hours</span><i>·</i><span>{t.totalMinutes.toLocaleString()} minutes</span><i>·</i><span className="seconds">{String(t.seconds).padStart(2,'0')} seconds</span></div>
+    </motion.div>
+    <div className="season-grid">
+      {seasonDefinitions.map((s,i) => { const Icon=icons[s.icon]; return <motion.div className="glass-card season-card" key={s.key} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} transition={{delay:i*.07}} viewport={{once:true}}>
+        <div className="season-icon"><Icon size={19}/></div><strong>{t.seasons[s.key]}</strong><span>{s.label}</span><small>{s.note}</small>
+      </motion.div>; })}
+    </div>
+    <p className="season-footnote">Season counts follow a five-season calendar: winter (Dec–Feb), spring (Mar–Apr), summer (May–Jun), monsoon (Jul–Sep) and autumn (Oct–Nov). Each count marks a season that began during our story.</p>
+  </section>;
+}
+
+function HeartWords() {
+  const [active,setActive]=useState(null);
+  return <section className="section heart-section" id="little-things">
+    <div className="section-heading"><span className="eyebrow">Our very own vocabulary</span><h2>Some words only <em>we understand.</em></h2><p>Tap a little word. You know why it matters.</p></div>
+    <div className="heart-stage">
+      <motion.div className="heart-halo" animate={{scale:[1,1.12,1],opacity:[.35,.65,.35]}} transition={{duration:4,repeat:Infinity}}/>
+      <motion.div className="glass-heart" animate={{y:[0,-9,0],rotate:[-1.5,1.5,-1.5]}} transition={{duration:6,repeat:Infinity,ease:'easeInOut'}}>
+        <svg className="heart-shape" viewBox="0 0 340 310" role="img" aria-label="Translucent blue glass heart">
+          <defs>
+            <linearGradient id="heartFill" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b9edff" stopOpacity=".56"/><stop offset=".48" stopColor="#6caeea" stopOpacity=".3"/><stop offset="1" stopColor="#a99aff" stopOpacity=".42"/></linearGradient>
+            <linearGradient id="heartStroke" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f0fbff" stopOpacity=".9"/><stop offset="1" stopColor="#9dcaff" stopOpacity=".35"/></linearGradient>
+            <filter id="heartBlur"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <path d="M170 286 C145 263 25 172 25 92 C25 22 116 3 170 77 C224 3 315 22 315 92 C315 172 195 263 170 286Z" fill="#6cbfff" opacity=".2" filter="url(#heartBlur)"/>
+          <path d="M170 286 C145 263 25 172 25 92 C25 22 116 3 170 77 C224 3 315 22 315 92 C315 172 195 263 170 286Z" fill="url(#heartFill)" stroke="url(#heartStroke)" strokeWidth="2"/>
+          <path d="M76 73 C91 36 135 42 157 72" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round"/>
+          <path d="M54 112 C57 83 68 67 86 59" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="3" strokeLinecap="round"/>
+        </svg>
+        <div className="word-cloud">
+          {littleWords.map((word,i)=><motion.button key={word+i} className={'heart-word '+(active===i?'selected':'')} onClick={()=>setActive(active===i?null:i)} whileHover={{scale:1.14}} whileTap={{scale:.88}} animate={{y:[0,i%2?-4:4,0]}} transition={{duration:2.6+i%3,repeat:Infinity,delay:i*.1}}>{word}</motion.button>)}
+        </div>
+      </motion.div>
+      <AnimatePresence mode="wait">{active!==null&&<motion.div className="word-whisper" key={active} initial={{opacity:0,y:8,scale:.94}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-5}}><Sparkles size={14}/><span>{littleWords[active]} — a tiny word, a whole memory.</span></motion.div>}</AnimatePresence>
+      <span className="heart-hint">made of a thousand little conversations</span>
+    </div>
+  </section>;
+}
+
+function Letter() {
+  const [open,setOpen]=useState(false);
+  const [chapter,setChapter]=useState(0);
+  const close=()=>setOpen(false);
+  const current=chapters[chapter];
+  return <section className="section letter-section" id="letter">
+    <div className="section-heading"><span className="eyebrow">A note from my heart</span><h2>There’s something <em>I kept for you.</em></h2><p>Four little chapters. One very long story.</p></div>
+    <motion.button className="envelope-button" onClick={()=>{setChapter(0);setOpen(true);}} whileHover={{y:-8,rotate:-2}} whileTap={{scale:.96}} aria-label="Open your love letter">
+      <span className="sparkle-left">✦</span><span className="envelope"><span className="envelope-flap"/><span className="envelope-paper">♡</span><span className="wax-seal">♡</span></span>
+      <span className="envelope-caption">A letter, just for you</span><span className="envelope-open">tap to open ↗</span><span className="sparkle-right">✧</span>
+    </motion.button>
+    <AnimatePresence>{open&&<motion.div className="letter-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+      <div className="letter-backdrop" onClick={close}/>
+      <motion.article className="letter-paper" initial={{y:45,opacity:0,scale:.96}} animate={{y:0,opacity:1,scale:1}} exit={{y:25,opacity:0,scale:.97}} transition={{type:'spring',damping:25}}>
+        <button className="letter-close" onClick={close} aria-label="Close letter"><X size={19}/></button>
+        <div className="letter-topline"><span>28 · 12 · 2026</span><span>to my favourite person</span></div>
+        <div className="letter-progress">{chapters.map((c,i)=><span key={c.number} className={i<=chapter?'filled':''}/>)}</div>
+        <AnimatePresence mode="wait"><motion.div className="chapter-content" key={current.number} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-16}} transition={{duration:.22}}>
+          <span className="chapter-number">CHAPTER {current.number}</span><h2>{current.title}</h2><h3>{current.subtitle}</h3><p>{current.body}</p><blockquote>{current.note}</blockquote>
+        </motion.div></AnimatePresence>
+        <div className="letter-controls"><button onClick={()=>setChapter(v=>Math.max(0,v-1))} disabled={chapter===0}><ArrowLeft size={15}/> Previous</button>
+          {chapter<chapters.length-1?<button className="next-chapter" onClick={()=>setChapter(v=>Math.min(chapters.length-1,v+1))}>Next chapter <ArrowRight size={15}/></button>:<button className="next-chapter" onClick={close}>Keep this close ♡</button>}
+        </div><div className="letter-signoff">always, yours ♡</div>
+      </motion.article>
+    </motion.div>}</AnimatePresence>
+  </section>;
+}
+
+export default function App() {
+  const audioRef=useRef(null);
+  const [playing,setPlaying]=useState(false);
+  const toggleMusic=async()=>{
+    const audio=audioRef.current;
+    if(!audio) return;
+    if(playing){audio.pause();setPlaying(false);return;}
+    try { await audio.play(); setPlaying(true); } catch { setPlaying(false); }
+  };
+  return <main className="app-shell">
+    <Starfield/>
+    <audio ref={audioRef} src="/music/our-song.mp3" loop preload="none" onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
+    <nav className="top-nav"><a href="#home" className="brand-mark"><span>♡</span> 7 years of us</a><button className="music-toggle" onClick={toggleMusic}>{playing?<Pause size={15}/>:<Music2 size={15}/>}<span>{playing?'Pause music':'Play music'}</span></button></nav>
+    <section className="hero" id="home">
+      <motion.div className="orbit orbit-one" animate={{rotate:360}} transition={{duration:55,repeat:Infinity,ease:'linear'}}/>
+      <motion.div className="orbit orbit-two" animate={{rotate:-360}} transition={{duration:72,repeat:Infinity,ease:'linear'}}/>
+      <motion.div className="hero-heart" animate={{y:[0,-12,0],scale:[1,1.03,1]}} transition={{duration:4.5,repeat:Infinity,ease:'easeInOut'}}><Heart fill="url(#heroGradient)" stroke="#d8d3ff" strokeWidth="1"/><svg width="0" height="0"><defs><linearGradient id="heroGradient" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#9ce5ff"/><stop offset="1" stopColor="#9a8ae9"/></linearGradient></defs></svg><span>✦</span></motion.div>
+      <div className="hero-copy"><motion.span className="eyebrow" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}>A little universe, made for you</motion.span>
+        <motion.h1 initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.15}}>Seven years.<br/><em>Still us.</em></motion.h1>
+        <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.35}}>28.12.2019 — and every little moment since.</motion.p>
+        <motion.a href="#time" className="enter-link" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.55}}>Enter our little universe <ArrowDown size={15}/></motion.a>
+      </div><span className="hero-footnote"><Sparkles size={12}/> a story still being written</span>
+    </section>
+    <TimerSection/><HeartWords/><Letter/>
+    <footer className="final-section"><div className="footer-stars">✦　·　✧　·　✦</div><Heart className="footer-heart" fill="currentColor" size={24}/><p className="eyebrow">The best is still ahead</p><h2>My favourite part is<br/><em>that it’s still us.</em></h2><p className="footer-note">Seven years behind us. A lifetime of little moments ahead.</p><div className="footer-date">28 · 12 · 2019 <span>♡</span> always</div></footer>
+  </main>;
+}
