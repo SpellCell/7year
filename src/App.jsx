@@ -112,7 +112,7 @@ export default function App() {
   };
   return <main className="app-shell">
     <Starfield/>
-    <audio ref={audioRef} src="/music/our-song.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(Math.min(60,e.currentTarget.duration||60))} onTimeUpdate={e=>setCurrentTime(Math.min(60,e.currentTarget.currentTime))} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
+    <audio ref={audioRef} src="/music/our-song.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(Math.min(60,e.currentTarget.duration||60))} onTimeUpdate={e=>{const a=e.currentTarget;if(a.currentTime>=60){a.pause();a.currentTime=60;setPlaying(false);}setCurrentTime(Math.min(60,a.currentTime));}} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
     <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Zaalima music player">
       <button className="disc-button" onClick={toggleMusic} aria-label={playing?'Pause Zaalima':'Play Zaalima'}>
         <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label">♡<small>ZAALIMA</small></span></span>
