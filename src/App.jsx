@@ -108,6 +108,22 @@ export default function App() {
     if(!audio) return;
     audio.volume=volume;
     audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));
+
+    // Browsers block audible autoplay until the visitor interacts.
+    // Start the song on the first interaction anywhere outside the player.
+    const startAfterInteraction=(event)=>{
+      if(event.target?.closest?.('#music-player')) return;
+      audio.volume=volume;
+      audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));
+      document.removeEventListener('pointerdown',startAfterInteraction);
+      document.removeEventListener('keydown',startAfterInteraction);
+    };
+    document.addEventListener('pointerdown',startAfterInteraction);
+    document.addEventListener('keydown',startAfterInteraction);
+    return ()=>{
+      document.removeEventListener('pointerdown',startAfterInteraction);
+      document.removeEventListener('keydown',startAfterInteraction);
+    };
   },[]);
   const toggleMusic=async()=>{
     const audio=audioRef.current;
@@ -124,7 +140,7 @@ export default function App() {
         <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label">♡<small>ZAALIMA</small></span></span>
         <span className="disc-play-icon">{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</span>
       </button>
-      <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP TO PLAY'}</b></div><strong>Zaalima</strong><small>Arijit Singh · full song</small>
+      <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP ANYWHERE TO START'}</b></div><strong>Zaalima</strong><small>Arijit Singh · full song</small>
         <input className="seek-control" aria-label="Seek through song" type="range" min="0" max={duration||0} step="0.1" value={Math.min(currentTime,duration||0)} disabled={!duration} onChange={e=>{const next=Number(e.target.value);setCurrentTime(next);if(audioRef.current)audioRef.current.currentTime=next;}}/>
         <div className="track-time"><span>{Math.floor(currentTime/60)}:{String(Math.floor(currentTime%60)).padStart(2,'0')}</span><span>{Math.floor(duration/60)}:{String(Math.floor(duration%60)).padStart(2,'0')}</span></div>
         <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(audioRef.current)audioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
