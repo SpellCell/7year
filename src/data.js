@@ -6,6 +6,12 @@ export const littleWords = [
   'buchki', 'ledhi', 'Ratu'
 ];
 
+export const littleWordMeanings = {
+  buchki: 'for your tiny nose',
+  ledhi: 'because you are dumb',
+  Ratu: 'because you are a cutie'
+};
+
 export const chapters = [
   {
     number: '01',
