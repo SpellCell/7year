@@ -9,17 +9,22 @@ function calendarDuration(from, to) {
     months -= 1;
     days += new Date(to.getFullYear(), to.getMonth(), 0).getDate();
   }
-  if (months < 0) { years -= 1; months += 12; }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
   return { years, months, days };
 }
 
 function countSeasonCycles(from, to) {
-  const counts = Object.fromEntries(seasonDefinitions.map(s => [s.key, 0]));
+  const counts = Object.fromEntries(seasonDefinitions.map((season) => [season.key, 0]));
   const cursor = new Date(from.getFullYear(), from.getMonth(), 1);
+
+  // Count the season already in progress when the relationship began,
+  // then count each new season that starts before the current date.
   while (cursor <= to) {
-    const month = cursor.getMonth();
-    const season = seasonDefinitions.find(s => s.startMonth === month);
-    if (season && cursor >= from) counts[season.key] += 1;
+    const season = seasonDefinitions.find((item) => item.startMonth === cursor.getMonth());
+    if (season) counts[season.key] += 1;
     cursor.setMonth(cursor.getMonth() + 1);
   }
   return counts;
@@ -27,12 +32,15 @@ function countSeasonCycles(from, to) {
 
 export function useRelationshipTime() {
   const [now, setNow] = useState(() => new Date());
+
   useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(id);
+    const intervalId = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(intervalId);
   }, []);
+
   const elapsed = Math.max(0, now.getTime() - startDate.getTime());
   const totalSeconds = Math.floor(elapsed / 1000);
+
   return {
     ...calendarDuration(startDate, now),
     totalDays: Math.floor(elapsed / 86400000),
