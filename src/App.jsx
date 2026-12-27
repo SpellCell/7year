@@ -72,14 +72,19 @@ function HeartWords() {
 function Letter() {
   const [open,setOpen]=useState(false);
   const [chapter,setChapter]=useState(0);
-  const swipeStartX=useRef(null);
-  const handleSwipeStart=(event)=>{swipeStartX.current=event.touches?.[0]?.clientX ?? null;};
+  const swipeStart=useRef(null);
+  const handleSwipeStart=(event)=>{
+    if(event.pointerType==='mouse') return;
+    swipeStart.current={x:event.clientX,y:event.clientY};
+  };
   const handleSwipeEnd=(event)=>{
-    if(swipeStartX.current===null) return;
-    const delta=(event.changedTouches?.[0]?.clientX ?? swipeStartX.current)-swipeStartX.current;
-    swipeStartX.current=null;
-    if(Math.abs(delta)<55) return;
-    setChapter(value=>delta<0?Math.min(chapters.length-1,value+1):Math.max(0,value-1));
+    const start=swipeStart.current;
+    swipeStart.current=null;
+    if(!start || event.pointerType==='mouse') return;
+    const dx=event.clientX-start.x;
+    const dy=event.clientY-start.y;
+    if(Math.abs(dx)<45 || Math.abs(dx)<Math.abs(dy)*1.25) return;
+    setChapter(value=>dx<0?Math.min(chapters.length-1,value+1):Math.max(0,value-1));
   };
   const close=()=>setOpen(false);
   const current=chapters[chapter];
@@ -91,12 +96,14 @@ function Letter() {
     </motion.button>
     <AnimatePresence>{open&&<motion.div className="letter-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
       <div className="letter-backdrop" onClick={close}/>
-      <motion.article className="letter-paper" onTouchStart={handleSwipeStart} onTouchEnd={handleSwipeEnd} initial={{y:45,opacity:0,scale:.96}} animate={{y:0,opacity:1,scale:1}} exit={{y:25,opacity:0,scale:.97}} transition={{type:'spring',damping:25}}>
+      <motion.article className="letter-paper" initial={{y:45,opacity:0,scale:.96}} animate={{y:0,opacity:1,scale:1}} exit={{y:25,opacity:0,scale:.97}} transition={{type:'spring',damping:25}}>
         <button className="letter-close" onClick={close} aria-label="Close letter"><X size={19}/></button>
         <div className="letter-topline"><span className="letter-date"><span className="status-dot"/> 28 DEC 2026</span><span className="letter-dedication">A NOTE FOR MY FAVOURITE PERSON</span></div>
-        <AnimatePresence mode="wait"><motion.div className="chapter-content" key={current.number} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-16}} transition={{duration:.22}}>
-          <span className="chapter-number">CHAPTER {current.number}</span><h2>{current.title}</h2><h3>{current.subtitle}</h3><p>{current.body}</p><blockquote>{current.note}</blockquote>
-        </motion.div></AnimatePresence>
+        <div className="chapter-swipe-area" onPointerDown={handleSwipeStart} onPointerUp={handleSwipeEnd} onPointerCancel={()=>{swipeStart.current=null;}}>
+          <AnimatePresence mode="wait"><motion.div className="chapter-content" key={current.number} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-16}} transition={{duration:.22}}>
+            <span className="chapter-number">CHAPTER {current.number}</span><h2>{current.title}</h2><h3>{current.subtitle}</h3><p>{current.body}</p><blockquote>{current.note}</blockquote>
+          </motion.div></AnimatePresence>
+        </div>
         <div className="letter-controls"><button onClick={()=>setChapter(v=>Math.max(0,v-1))} disabled={chapter===0}><ArrowLeft size={15}/> Previous</button>
           {chapter<chapters.length-1?<button className="next-chapter" onClick={()=>setChapter(v=>Math.min(chapters.length-1,v+1))}>Next chapter <ArrowRight size={15}/></button>:<button className="next-chapter" onClick={close}>Keep this close ♡</button>}
         </div><div className="letter-signoff">always, yours ♡</div>
