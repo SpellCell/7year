@@ -42,14 +42,14 @@ export const chapters = [
     number: '03',
     title: 'Miles Apart, Hearts Together',
     subtitle: 'Different places, the same us',
-    body: 'Then life took me to another state, and suddenly loving you meant learning how to live with miles between us. Different places, different routines, and days when all I wanted was to be right beside you. But every mile was never a wall between us; it was just another link in the chain that kept connecting you to me. No matter how far I went, you were still part of every day, every thought, and every little plan. Distance changed where I was, but it never changed where my heart belonged. And now I have one tiny request for my future wife: please be kind enough to approve a few in-person meetings too. I promise I'll submit the application well in advance, with all the necessary documents. 😂❤️',
+    body: 'Then life took me to another state, and suddenly loving you meant learning how to live with miles between us. Different places, different routines, and days when all I wanted was to be right beside you. But every mile was never a wall between us; it was just another link in the chain that kept connecting you to me. No matter how far I went, you were still part of every day, every thought, and every little plan. Distance changed where I was, but it never changed where my heart belonged.',
     note: 'Distance changed the routine, not the meaning.'
   },
   {
     number: '04',
     title: 'The Rest of Our Story',
     subtitle: 'Seven years, and still choosing you',
-    body: 'I do not know every detail of what the future will look like. But I know I want to keep discovering it with you — the big milestones, the silly arguments, the quiet evenings, the ordinary days, and all the little things we have not experienced yet.',
+    body: 'I do not know every detail of what the future will look like. But I know I want to keep discovering it with you — the big milestones, the silly arguments, the quiet evenings, the ordinary days, and all the little things we have not experienced yet. And now I have one tiny request for my future wife: please be kind enough to approve a few in-person meetings too. I promise I'll submit the application well in advance, with all the necessary documents. 😂❤️',
     note: 'My favourite part is that our story is still being written.'
   }
 ];
