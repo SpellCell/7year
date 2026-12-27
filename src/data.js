@@ -26,7 +26,7 @@ export const chapters = [
     number: '01',
     title: 'The School Days',
     subtitle: 'Where our little story began',
-    body: 'Somewhere between ordinary school days, familiar corridors, and conversations that felt a little different, you became someone special. I did not know then how much of my life would end up being written with you in it.',
+    body: 'Somewhere between ordinary school days, familiar corridors, and conversations that felt a little different, you became someone special. And the funniest part? The moment you spotted me coming down the corridor, you would suddenly switch lanes like we were in some dramatic chase. Then, whenever we did cross paths, you would put on that extra-tough expression—as if I had not just watched you take the scenic route to avoid me. That tough act never fooled me, Ratu. I did not know then how much of my life would end up being written with you in it.',
     note: 'The beginning of us.'
   },
   {
