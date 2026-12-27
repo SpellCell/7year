@@ -15,3 +15,22 @@
 @media(min-width:760px){.hero-heart{top:calc(50% - 235px);width:112px;height:112px}.section{padding-top:125px;padding-bottom:125px}.season-card{min-height:165px}}
 @media(max-width:620px){.top-nav{height:60px;padding:0 19px}.hero{min-height:650px;height:calc(94svh - 60px);padding-bottom:55px}.hero-heart{top:calc(50% - 210px);width:83px;height:83px}.hero h1{font-size:clamp(57px,16vw,78px)}.hero-copy>p{font-size:11px}.section{width:calc(100% - 34px);padding:80px 0}.section-heading{margin-bottom:28px}.section-heading h2{font-size:37px}.elapsed-card{padding:24px 12px}.duration{gap:12px}.duration strong{font-size:44px}.live-clock{font-size:9px}.season-grid{grid-template-columns:repeat(2,1fr);gap:9px}.season-card{min-height:128px}.season-card:last-child{grid-column:1/-1;min-height:115px}.heart-stage{min-height:345px}.glass-heart{width:min(320px,88vw)}.word-cloud{inset:23% 17% 20%;gap:6px 4px}.heart-word{padding:5px 8px;font-size:17px}.letter-paper{border-radius:13px}.chapter-content{min-height:330px}.chapter-content p{font-size:20px}.letter-topline{font-size:8px}.final-section{padding-top:80px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Floating circular music player */
+.disc-player{position:fixed;right:22px;bottom:22px;z-index:15;width:300px;display:flex;align-items:center;gap:14px;padding:12px 15px 12px 12px;border:1px solid rgba(222,220,255,.24);border-radius:22px;background:linear-gradient(135deg,rgba(37,35,72,.9),rgba(22,29,58,.88));box-shadow:0 18px 55px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.disc-button{position:relative;flex:0 0 76px;width:76px;height:76px;border:0;border-radius:50%;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.disc-art{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#171827 0 2px,#303149 3px 4px,#1c2036 5px 7px);border:1px solid rgba(255,255,255,.38);box-shadow:0 4px 17px rgba(0,0,0,.38),inset 0 0 12px rgba(255,255,255,.12)}
+.disc-art:before{content:'';position:absolute;inset:8px;border:1px solid rgba(210,220,255,.18);border-radius:50%}
+.disc-ring{position:absolute;border:1px solid rgba(210,220,255,.15);border-radius:50%}.ring-one{inset:14px}.ring-two{inset:22px}
+.disc-label{width:31px;height:31px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#3e315f;background:linear-gradient(145deg,#f4dcf7,#9fc7e9);font-size:14px;box-shadow:0 0 12px rgba(190,190,255,.25)}
+.disc-label small{font-size:4px;letter-spacing:.08em;font-weight:800}
+.disc-play-icon{position:absolute;right:-2px;bottom:0;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;color:#26213f;background:#e5dafa;border:2px solid #252344;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.is-playing .disc-art{animation:disc-spin 5s linear infinite}@keyframes disc-spin{to{transform:rotate(360deg)}}
+.disc-details{min-width:0;flex:1;display:flex;flex-direction:column}
+.disc-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#b6c9e9;font-size:7px;letter-spacing:.15em}
+.disc-heading b{font-size:6px;color:#bdaeff;font-weight:600}
+.disc-details>strong{font:500 19px 'Playfair Display',serif;color:#f5edff;margin-top:3px}
+.disc-details>small{font-size:8px;color:#aaa8c9}
+.track-line{height:3px;margin-top:9px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}.track-line span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#9edcff,#d1b9ff)}
+.track-time{display:flex;justify-content:space-between;margin-top:3px;color:#9996b5;font-size:7px;font-variant-numeric:tabular-nums}
+.volume-control{display:flex;align-items:center;gap:7px;margin-top:7px;color:#c6c1e1}.volume-control input{min-width:0;flex:1;height:3px;accent-color:#b9c8ff;cursor:pointer}.volume-control span{width:25px;text-align:right;color:#aaa6c6;font-size:7px;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.disc-player{right:12px;bottom:12px;width:min(286px,calc(100vw - 24px));gap:11px;padding:10px 12px 10px 10px}.disc-button{flex-basis:66px;width:66px;height:66px}.disc-label{width:28px;height:28px}}
