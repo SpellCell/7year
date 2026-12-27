@@ -61,9 +61,16 @@ function HeartWords() {
         </svg>
         <div className="word-cloud">
           {littleWords.map((word,i)=>{
-            const row = i < 2 ? 1 : i < 7 ? 2 : i < 12 ? 3 : i < 16 ? 4 : 5;
-            const col = i < 2 ? (i === 0 ? 1 : 5) : i < 7 ? i - 1 : i < 12 ? i - 6 : i < 16 ? i - 10 : i - 14;
-            return <motion.button key={word+i} style={{gridColumn:col,gridRow:row}} className={'heart-word '+(active===i?'selected':'')} onClick={()=>setActive(active===i?null:i)} whileHover={{scale:1.1}} whileTap={{scale:.9}} animate={{y:[0,i%2?-2:2,0]}} transition={{duration:2.6+i%3,repeat:Infinity,delay:i*.1}}>{word}</motion.button>;
+            const positions = [
+              [25,13],[50,9],[75,13],
+              [17,28],[39,27],[61,27],[83,28],
+              [13,44],[38,44],[62,44],[87,44],
+              [20,60],[40,60],[60,60],[80,60],
+              [31,75],[50,77],[69,75],
+              [50,91]
+            ];
+            const [left,top] = positions[i];
+            return <motion.button key={word+i} style={{left:left+'%',top:top+'%'}} className={'heart-word '+(active===i?'selected':'')} onClick={()=>setActive(active===i?null:i)} whileHover={{scale:1.1}} whileTap={{scale:.9}} animate={{y:[0,i%2?-2:2,0]}} transition={{duration:2.6+i%3,repeat:Infinity,delay:i*.1}}>{word}</motion.button>;
           })}
         </div>
       </motion.div>
