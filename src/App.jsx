@@ -85,7 +85,6 @@ function Letter() {
       <motion.article className="letter-paper" initial={{y:45,opacity:0,scale:.96}} animate={{y:0,opacity:1,scale:1}} exit={{y:25,opacity:0,scale:.97}} transition={{type:'spring',damping:25}}>
         <button className="letter-close" onClick={close} aria-label="Close letter"><X size={19}/></button>
         <div className="letter-topline"><span className="letter-date"><span className="status-dot"/> 28 DEC 2026</span><span className="letter-dedication">A NOTE FOR MY FAVOURITE PERSON</span></div>
-        <div className="letter-progress-wrap"><div className="letter-progress-meta"><span>YOUR STORY</span><b>{String(chapter+1).padStart(2,'0')} <i>/</i> {String(chapters.length).padStart(2,'0')}</b></div><div className="letter-progress">{chapters.map((c,i)=><span key={c.number} className={i===chapter?'active':i<chapter?'completed':''}><i>{i<chapter?'✓':String(i+1).padStart(2,'0')}</i></span>)}</div></div>
         <AnimatePresence mode="wait"><motion.div className="chapter-content" key={current.number} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-16}} transition={{duration:.22}}>
           <span className="chapter-number">CHAPTER {current.number}</span><h2>{current.title}</h2><h3>{current.subtitle}</h3><p>{current.body}</p><blockquote>{current.note}</blockquote>
         </motion.div></AnimatePresence>
