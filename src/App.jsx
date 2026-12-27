@@ -112,15 +112,15 @@ export default function App() {
   };
   return <main className="app-shell">
     <Starfield/>
-    <audio ref={audioRef} src="/music/our-song.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(Math.min(60,e.currentTarget.duration||60))} onTimeUpdate={e=>{const a=e.currentTarget;if(a.currentTime>=60){a.pause();a.currentTime=60;setPlaying(false);}setCurrentTime(Math.min(60,a.currentTime));}} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
+    <audio ref={audioRef} src="/music/zaalima-full.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
     <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Zaalima music player">
       <button className="disc-button" onClick={toggleMusic} aria-label={playing?'Pause Zaalima':'Play Zaalima'}>
         <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label">♡<small>ZAALIMA</small></span></span>
         <span className="disc-play-icon">{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</span>
       </button>
-      <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP TO PLAY'}</b></div><strong>Zaalima</strong><small>Arijit Singh · first minute</small>
+      <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP TO PLAY'}</b></div><strong>Zaalima</strong><small>Arijit Singh · full song</small>
         <div className="track-line"><span style={{width:(duration?currentTime/duration*100:0)+'%'}}/></div>
-        <div className="track-time"><span>{Math.floor(currentTime/60)}:{String(Math.floor(currentTime%60)).padStart(2,'0')}</span><span>1:00</span></div>
+        <div className="track-time"><span>{Math.floor(currentTime/60)}:{String(Math.floor(currentTime%60)).padStart(2,'0')}</span><span>{Math.floor(duration/60)}:{String(Math.floor(duration%60)).padStart(2,'0')}</span></div>
         <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(audioRef.current)audioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
       </div>
     </aside>
