@@ -130,8 +130,7 @@ export default function App() {
       <motion.div className="orbit orbit-two" animate={{rotate:-360}} transition={{duration:72,repeat:Infinity,ease:'linear'}}/>
       <motion.div className="hero-heart" animate={{y:[0,-12,0],scale:[1,1.03,1]}} transition={{duration:4.5,repeat:Infinity,ease:'easeInOut'}}><Heart fill="url(#heroGradient)" stroke="#d8d3ff" strokeWidth="1"/><svg width="0" height="0"><defs><linearGradient id="heroGradient" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#9ce5ff"/><stop offset="1" stopColor="#9a8ae9"/></linearGradient></defs></svg><span>✦</span></motion.div>
       <div className="hero-copy"><motion.span className="eyebrow" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}>A little universe, made for you</motion.span>
-        <motion.p className="hero-greeting" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.1}}>Oye Ratu ♡</motion.p>
-        <motion.h1 initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}}>Seven years.<br/><em>Still us.</em></motion.h1>
+        <motion.h1 initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.15}}>Oye Ratu,<br/><em>it’s seven years.</em><br/>Still us.</motion.h1>
         <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.35}}>28.12.2019 — and every little moment since.</motion.p>
         <motion.a href="#time" className="enter-link" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.55}}>Enter our little universe <ArrowDown size={15}/></motion.a>
       </div><span className="hero-footnote"><Sparkles size={12}/> a story still being written</span>
