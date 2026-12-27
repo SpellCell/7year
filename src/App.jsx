@@ -137,7 +137,7 @@ export default function App() {
     <audio ref={audioRef} src="/music/zaalima-full.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
     <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Zaalima music player">
       <button className="disc-button" onClick={toggleMusic} aria-label={playing?'Pause Zaalima':'Play Zaalima'}>
-        <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label"><img src="/images/record-cover.webp" alt="Our Zaalima record cover"/></span></span>
+        <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label"><img src="/music/cropped_circle_image.png" alt="Our Zaalima record cover"/></span></span>
         <span className="disc-play-icon">{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</span>
       </button>
       <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP ANYWHERE TO START'}</b></div><strong>Zaalima</strong><small>Arijit Singh · full song</small>
