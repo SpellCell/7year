@@ -1,0 +1,48 @@
+export const startDate = new Date(2019, 11, 28, 0, 0, 0);
+
+export const littleWords = [
+  'hmm', 'nhi', 'thik hai', 'bhul gye', 'nhi', 'ok', 'bye',
+  'tum', 'hum', 'jii', 'gud', 'hm', 'kuchh ni', 'koi nhi'
+];
+
+export const chapters = [
+  {
+    number: '01',
+    title: 'The School Days',
+    subtitle: 'Where our little story began',
+    body: 'Somewhere between ordinary school days, familiar corridors, and conversations that felt a little different, you became someone special. I did not know then how much of my life would end up being written with you in it.',
+    note: 'The beginning of us.'
+  },
+  {
+    number: '02',
+    title: 'Our Little Secret',
+    subtitle: 'A world inside a phone',
+    body: 'Then came those strange COVID days. The world had slowed down, but somehow our conversations found their way through. Messages from your brother’s phone, keeping things hidden, waiting for a chance to talk — tiny moments that became huge memories for me.',
+    note: 'Even a little message could make a whole day.'
+  },
+  {
+    number: '03',
+    title: 'Miles Apart, Hearts Together',
+    subtitle: 'Different places, the same us',
+    body: 'College brought its own routines, responsibilities, and distance. We could not always be there at the exact moment we wanted to be. Some days were difficult. Some conversations were short. But through the waiting and missing, we kept finding our way back to each other.',
+    note: 'Distance changed the routine, not the meaning.'
+  },
+  {
+    number: '04',
+    title: 'The Rest of Our Story',
+    subtitle: 'Seven years, and still choosing you',
+    body: 'I do not know every detail of what the future will look like. But I know I want to keep discovering it with you — the big milestones, the silly arguments, the quiet evenings, the ordinary days, and all the little things we have not experienced yet.',
+    note: 'My favourite part is that our story is still being written.'
+  }
+];
+
+// Calendar season cycle used for this counter:
+// Winter: Dec–Feb · Spring: Mar–Apr · Summer: May–Jun
+// Monsoon: Jul–Sep · Autumn: Oct–Nov.
+export const seasonDefinitions = [
+  { key: 'winter', label: 'Winters', startMonth: 11, icon: 'snowflake', note: 'quiet, cosy days' },
+  { key: 'spring', label: 'Springs', startMonth: 2, icon: 'flower', note: 'little new beginnings' },
+  { key: 'summer', label: 'Summers', startMonth: 4, icon: 'sun', note: 'long, bright days' },
+  { key: 'monsoon', label: 'Monsoons', startMonth: 6, icon: 'cloud-rain', note: 'rainy-day memories' },
+  { key: 'autumn', label: 'Autumns', startMonth: 9, icon: 'leaf', note: 'soft golden days' }
+];
