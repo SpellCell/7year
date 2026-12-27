@@ -100,16 +100,31 @@ function Letter() {
 export default function App() {
   const audioRef=useRef(null);
   const [playing,setPlaying]=useState(false);
+  const [volume,setVolume]=useState(0.72);
+  const [currentTime,setCurrentTime]=useState(0);
+  const [duration,setDuration]=useState(60);
   const toggleMusic=async()=>{
     const audio=audioRef.current;
     if(!audio) return;
+    audio.volume=volume;
     if(playing){audio.pause();setPlaying(false);return;}
     try { await audio.play(); setPlaying(true); } catch { setPlaying(false); }
   };
   return <main className="app-shell">
     <Starfield/>
-    <audio ref={audioRef} src="/music/our-song.mp3" loop preload="none" onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
-    <nav className="top-nav"><a href="#home" className="brand-mark"><span>♡</span> 7 years of us</a><button className="music-toggle" onClick={toggleMusic}>{playing?<Pause size={15}/>:<Music2 size={15}/>}<span>{playing?'Pause music':'Play music'}</span></button></nav>
+    <audio ref={audioRef} src="/music/our-song.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(Math.min(60,e.currentTarget.duration||60))} onTimeUpdate={e=>setCurrentTime(Math.min(60,e.currentTarget.currentTime))} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
+    <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Zaalima music player">
+      <button className="disc-button" onClick={toggleMusic} aria-label={playing?'Pause Zaalima':'Play Zaalima'}>
+        <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label">♡<small>ZAALIMA</small></span></span>
+        <span className="disc-play-icon">{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</span>
+      </button>
+      <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP TO PLAY'}</b></div><strong>Zaalima</strong><small>Arijit Singh · first minute</small>
+        <div className="track-line"><span style={{width:(duration?currentTime/duration*100:0)+'%'}}/></div>
+        <div className="track-time"><span>{Math.floor(currentTime/60)}:{String(Math.floor(currentTime%60)).padStart(2,'0')}</span><span>1:00</span></div>
+        <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(audioRef.current)audioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
+      </div>
+    </aside>
+    <nav className="top-nav"><a href="#home" className="brand-mark"><span>♡</span> 7 years of us</a><a className="music-toggle" href="#music-player"><Music2 size={15}/><span>Our song</span></a></nav>
     <section className="hero" id="home">
       <motion.div className="orbit orbit-one" animate={{rotate:360}} transition={{duration:55,repeat:Infinity,ease:'linear'}}/>
       <motion.div className="orbit orbit-two" animate={{rotate:-360}} transition={{duration:72,repeat:Infinity,ease:'linear'}}/>
