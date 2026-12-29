@@ -89,11 +89,13 @@ function VintageTV() {
     </div>
     <div className="tv-scene">
       <div className="tv-photo-wrap">
-        <img className="tv-photo" src="/images/gettyimages-2196173415-640x640.jpg" alt="A vintage television in a mysterious forest" />
-        <div className="tv-video-window">
-          <video className="tv-video" src="/music/ascii_horror_video_2.mp4" autoPlay muted loop playsInline preload="auto" aria-label="A looping anniversary memory video" />
-          <span className="tv-glass-glare" aria-hidden="true"/>
-          <span className="tv-scanlines" aria-hidden="true"/>
+        <div className="tv-zoom-stage">
+          <img className="tv-photo" src="/images/gettyimages-2196173415-640x640.jpg" alt="A vintage television in a mysterious forest" />
+          <div className="tv-video-window">
+            <video className="tv-video" src="/music/ascii_horror_video_2.mp4" autoPlay muted loop playsInline preload="auto" aria-label="A looping anniversary memory video" />
+            <span className="tv-glass-glare" aria-hidden="true"/>
+            <span className="tv-scanlines" aria-hidden="true"/>
+          </div>
         </div>
       </div>
       <span className="tv-caption">A little piece of us, on repeat ♡</span>
