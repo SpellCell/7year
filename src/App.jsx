@@ -88,17 +88,13 @@ function VintageTV() {
       <p>A tiny film, playing just for us.</p>
     </div>
     <div className="tv-scene">
-      <div className="vintage-tv">
-        <div className="tv-top-details"><span className="tv-brand">MEMORYVISION</span><span className="tv-power"><i/> ON AIR</span></div>
-        <div className="tv-screen-frame">
-          <div className="tv-screen">
-            <video className="tv-video" src="/music/ascii_horror_video_2.mp4" autoPlay muted loop playsInline preload="auto" aria-label="A looping anniversary memory video" />
-            <span className="tv-glass-glare" aria-hidden="true"/>
-            <span className="tv-scanlines" aria-hidden="true"/>
-          </div>
+      <div className="tv-photo-wrap">
+        <img className="tv-photo" src="/images/gettyimages-2196173415-640x640.jpg" alt="A vintage television in a mysterious forest" />
+        <div className="tv-video-window">
+          <video className="tv-video" src="/music/ascii_horror_video_2.mp4" autoPlay muted loop playsInline preload="auto" aria-label="A looping anniversary memory video" />
+          <span className="tv-glass-glare" aria-hidden="true"/>
+          <span className="tv-scanlines" aria-hidden="true"/>
         </div>
-        <div className="tv-controls"><div className="tv-speaker" aria-hidden="true">{Array.from({length:7},(_,i)=><i key={i}/>)}</div><div className="tv-dials"><span className="tv-channel-dial"/><span className="tv-volume-dial"/><small>VHF · UHF</small></div></div>
-        <div className="tv-feet"><i/><i/></div>
       </div>
       <span className="tv-caption">A little piece of us, on repeat ♡</span>
     </div>
