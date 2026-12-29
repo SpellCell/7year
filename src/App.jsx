@@ -80,6 +80,31 @@ function HeartWords() {
   </section>;
 }
 
+function VintageTV() {
+  return <section className="tv-section" id="memory-film">
+    <div className="section-heading">
+      <span className="eyebrow">A little moving memory</span>
+      <h2>One more moment to <em>keep forever.</em></h2>
+      <p>A tiny film, playing just for us.</p>
+    </div>
+    <div className="tv-scene">
+      <div className="vintage-tv">
+        <div className="tv-top-details"><span className="tv-brand">MEMORYVISION</span><span className="tv-power"><i/> ON AIR</span></div>
+        <div className="tv-screen-frame">
+          <div className="tv-screen">
+            <video className="tv-video" src="/music/ascii_horror_video_2.mp4" autoPlay muted loop playsInline preload="auto" aria-label="A looping anniversary memory video" />
+            <span className="tv-glass-glare" aria-hidden="true"/>
+            <span className="tv-scanlines" aria-hidden="true"/>
+          </div>
+        </div>
+        <div className="tv-controls"><div className="tv-speaker" aria-hidden="true">{Array.from({length:7},(_,i)=><i key={i}/>)}</div><div className="tv-dials"><span className="tv-channel-dial"/><span className="tv-volume-dial"/><small>VHF · UHF</small></div></div>
+        <div className="tv-feet"><i/><i/></div>
+      </div>
+      <span className="tv-caption">A little piece of us, on repeat ♡</span>
+    </div>
+  </section>;
+}
+
 function Letter() {
   const [open,setOpen]=useState(false);
   const [chapter,setChapter]=useState(0);
