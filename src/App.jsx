@@ -229,7 +229,7 @@ export default function App() {
         <motion.a href="#time" className="enter-link" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.55}}>Enter our little universe <ArrowDown size={15}/></motion.a>
       </div><span className="hero-footnote"><Sparkles size={12}/> a story still being written</span>
     </section>
-    <TimerSection/><HeartWords/><Letter/>
+    <TimerSection/><HeartWords/><Letter/><VintageTV/>
     <footer className="final-section"><div className="footer-stars">✦　·　✧　·　✦</div><Heart className="footer-heart" fill="currentColor" size={24}/><p className="eyebrow">The best is still ahead</p><h2>My favourite part is<br/><em>that it’s still us.</em></h2><p className="footer-note">Seven years behind us. A lifetime of little moments ahead.</p><div className="footer-date">28 · 12 · 2019 <span>♡</span> always</div></footer>
   </main>;
 }
