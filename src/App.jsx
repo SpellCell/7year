@@ -47,22 +47,21 @@ function FloatingFilmStrip() {
     <div className="section-heading">
       <span className="eyebrow">A few moments in motion</span>
       <h2>Four moments, <em>one little universe.</em></h2>
-      <p>Little pieces of us, all playing together.</p>
+      <p>Little pieces of us, circling back forever.</p>
     </div>
-    <div className="film-gallery">
-      <div className="film-gallery-glow" aria-hidden="true"/>
-      <div className="film-gallery-rail" aria-hidden="true"/>
-      <div className="film-gallery-grid">
-        {[1,2,3,4].map((number,index)=><div className={'film-gallery-card film-gallery-card-'+number} key={number}>
-          <div className="film-gallery-holes" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</div>
-          <div className="film-gallery-screen">
+    <div className="film-orbit-stage">
+      <div className="film-orbit-halo" aria-hidden="true"/>
+      <div className="film-orbit-ring">
+        {[1,2,3,4].map((number,index)=><div className="film-orbit-card" key={number} style={{'--film-angle':(index*90)+'deg'}}>
+          <div className="film-orbit-holes" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
+          <div className="film-orbit-screen">
             <video ref={el=>videos.current[index]=el} src={'/video/'+number+'.mp4'} autoPlay muted loop playsInline preload="auto"/>
-            <span className="film-gallery-glass" aria-hidden="true"/>
+            <span className="film-orbit-glass" aria-hidden="true"/>
           </div>
-          <div className="film-gallery-holes film-gallery-holes-bottom" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</div>
+          <div className="film-orbit-holes film-orbit-holes-bottom" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
         </div>)}
       </div>
-      <div className="film-gallery-caption"><span/> OUR LITTLE FILM <span/></div>
+      <div className="film-orbit-caption"><span/> OUR LITTLE FILM <span/></div>
     </div>
   </section>;
 }
