@@ -263,7 +263,7 @@ export default function App() {
     manualSongChoice.current=true;
     if(next===activeSong) return;
     const old=activeAudio();
-    const wasPlaying=shouldPlay && old && !old.paused;
+    const wasPlaying=shouldPlay;
     if(old) old.pause();
     setActiveSong(next);
     setCurrentTime(0);
