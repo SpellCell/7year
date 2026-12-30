@@ -147,7 +147,7 @@
 /* Horizontal circular orbit for the four looping film frames */
 .film-strip-section{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:72px 0 82px;position:relative}
 .film-strip-section .section-heading{margin-bottom:24px}
-.film-orbit-stage{height:440px;position:relative;display:flex;align-items:center;justify-content:center;perspective:1250px;perspective-origin:50% 45%;overflow:hidden;isolation:isolate}
+.film-orbit-stage{height:440px;position:relative;display:flex;align-items:center;justify-content:center;perspective:1250px;perspective-origin:50% 45%;overflow:hidden;isolation:isolate;cursor:grab;touch-action:pan-y;user-select:none}
 .film-orbit-halo{position:absolute;width:390px;height:290px;border-radius:50%;background:radial-gradient(ellipse,rgba(141,160,255,.2),rgba(126,119,207,.08) 48%,transparent 73%);filter:blur(30px);box-shadow:0 0 90px rgba(135,157,255,.08)}
 .film-orbit-ring{position:relative;width:260px;height:190px;transform-style:preserve-3d;animation:film-orbit-spin 28s linear infinite}
 
