@@ -326,6 +326,9 @@ export default function App() {
       </div>
     </aside>
     {showMusicGate&&<div className="music-gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="music-gate-title">
+      <div className="music-gate-vocabulary" aria-hidden="true">
+        {Array.from({length:5},(_,copy)=>littleWords.map((word,index)=><span key={copy+'-'+index} style={{left:((index*31+copy*17)%96)+'%',top:((index*47+copy*23)%94)+'%',animationDelay:(-((index+copy*3)%13)*.7)+'s',fontSize:(12+((index+copy)%4)*3)+'px'}}>{word}</span>))}
+      </div>
       <div className="music-gate-card">
         <span className="music-gate-eyebrow">Before you step inside</span>
         <div className="music-gate-record"><img src="/music/cropped_circle_image.png" alt="Zaalima record cover"/><span><Music2 size={18}/></span></div>
