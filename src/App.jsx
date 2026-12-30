@@ -83,7 +83,7 @@ function HeartWords() {
 function MemoryWheel() {
   const [active,setActive] = useState(0);
   const [paused,setPaused] = useState(false);
-  const images = Array.from({length:14},(_,i)=>i+1);
+  const images = Array.from({length:16},(_,i)=>i+1);
   useEffect(()=>{
     if(paused) return;
     const timer = window.setInterval(()=>setActive(v=>(v+1)%images.length),2000);
