@@ -263,13 +263,15 @@ export default function App() {
     const wasPlaying=shouldPlay && old && !old.paused;
     if(old) old.pause();
     setActiveSong(next);
+    setCurrentTime(0);
+    setDuration(0);
     const target=next==='perfect'?perfectAudioRef.current:audioRef.current;
     if(target){target.volume=volume;if(wasPlaying){try{await target.play();setPlaying(true);}catch{setPlaying(false);}}else setPlaying(false);}
   };
   const handleSongTouchStart=e=>{songTouchStart.current=e.touches[0].clientX;};
   const handleSongTouchEnd=e=>{if(songTouchStart.current===null)return;const dx=e.changedTouches[0].clientX-songTouchStart.current;if(Math.abs(dx)>45)chooseSong(dx<0?'perfect':'zaalima');songTouchStart.current=null;};
   const startPlayerDrag=(event)=>{
-    if(event.target.closest('button,input,label,a')) return;
+    if(event.pointerType==='touch' || event.target.closest('button,input,label,a')) return;
     const rect=event.currentTarget.getBoundingClientRect();
     dragState.current={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left,top:rect.top,moved:false};
     event.currentTarget.setPointerCapture(event.pointerId);
