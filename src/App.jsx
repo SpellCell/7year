@@ -106,11 +106,6 @@ function MemoryWheel() {
           <img src={`/images/her/${index+1}.jpg`} alt={`Memory ${index+1}`} loading={Math.abs(offset)>1?'lazy':'eager'}/>
         </button>;
       })}
-      <div className="wheel-controls">
-        <button onClick={()=>move(-1)} aria-label="Previous memory"><ArrowLeft size={17}/></button>
-        <span>{String(active+1).padStart(2,'0')} <i>/</i> 14</span>
-        <button onClick={()=>move(1)} aria-label="Next memory"><ArrowRight size={17}/></button>
-      </div>
     </div>
     <p className="wheel-caption">A little orbit of memories, always coming back to you. ♡</p>
   </section>;
