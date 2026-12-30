@@ -273,31 +273,35 @@ export default function App() {
     const audio=audioRef.current;
     const hero=document.getElementById('home');
     if(!audio || !hero) return;
-    let started=false;
+    let playingStarted=false;
+    let requestPending=false;
+    const triggerReached=()=>hero.getBoundingClientRect().bottom<=window.innerHeight*0.18;
     const startSong=()=>{
-      if(started) return;
-      started=true;
+      if(playingStarted || requestPending || !triggerReached()) return;
+      requestPending=true;
       audio.volume=0.8;
       setVolume(0.8);
-      audio.play().then(()=>setPlaying(true)).catch(()=>{
-        // If the browser blocks scroll-triggered playback, the first tap can retry.
-        started=false;
+      audio.play().then(()=>{
+        playingStarted=true;
+        requestPending=false;
+        setPlaying(true);
+        window.removeEventListener('scroll',checkHeroExit);
+        document.removeEventListener('pointerdown',retryAfterGesture);
+        document.removeEventListener('keydown',retryAfterGesture);
+      }).catch(()=>{
+        requestPending=false;
+        setPlaying(false);
       });
     };
-    const checkHeroExit=()=>{
-      const rect=hero.getBoundingClientRect();
-      if(rect.bottom<=window.innerHeight*0.18) startSong();
-    };
+    const checkHeroExit=()=>startSong();
+    const retryAfterGesture=()=>startSong();
     window.addEventListener('scroll',checkHeroExit,{passive:true});
-    const retryOnGesture=()=>{
-      if(!started && window.scrollY>hero.offsetHeight*0.45) startSong();
-    };
-    document.addEventListener('pointerdown',retryOnGesture,{once:true});
-    document.addEventListener('keydown',retryOnGesture,{once:true});
+    document.addEventListener('pointerdown',retryAfterGesture);
+    document.addEventListener('keydown',retryAfterGesture);
     return ()=>{
       window.removeEventListener('scroll',checkHeroExit);
-      document.removeEventListener('pointerdown',retryOnGesture);
-      document.removeEventListener('keydown',retryOnGesture);
+      document.removeEventListener('pointerdown',retryAfterGesture);
+      document.removeEventListener('keydown',retryAfterGesture);
     };
   },[]);
   const toggleMusic=async()=>{
