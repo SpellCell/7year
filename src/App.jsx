@@ -245,6 +245,7 @@ function Letter() {
 export default function App() {
   const audioRef=useRef(null);
   const [playing,setPlaying]=useState(false);
+  const [showMusicGate,setShowMusicGate]=useState(false);
   const [volume,setVolume]=useState(0.72);
   const [currentTime,setCurrentTime]=useState(0);
   const [duration,setDuration]=useState(0);
@@ -270,40 +271,39 @@ export default function App() {
     if(dragState.current?.pointerId===event.pointerId) dragState.current=null;
   };
   useEffect(()=>{
-    const audio=audioRef.current;
     const hero=document.getElementById('home');
-    if(!audio || !hero) return;
-    let playingStarted=false;
-    let requestPending=false;
-    const triggerReached=()=>hero.getBoundingClientRect().bottom<=window.innerHeight*0.18;
-    const startSong=()=>{
-      if(playingStarted || requestPending || !triggerReached()) return;
-      requestPending=true;
-      audio.volume=0.8;
-      setVolume(0.8);
-      audio.play().then(()=>{
-        playingStarted=true;
-        requestPending=false;
-        setPlaying(true);
+    if(!hero) return;
+    let shown=false;
+    const checkHeroExit=()=>{
+      if(!shown && hero.getBoundingClientRect().bottom<=window.innerHeight*0.18){
+        shown=true;
+        setShowMusicGate(true);
         window.removeEventListener('scroll',checkHeroExit);
-        document.removeEventListener('pointerdown',retryAfterGesture);
-        document.removeEventListener('keydown',retryAfterGesture);
-      }).catch(()=>{
-        requestPending=false;
-        setPlaying(false);
-      });
+      }
     };
-    const checkHeroExit=()=>startSong();
-    const retryAfterGesture=()=>startSong();
     window.addEventListener('scroll',checkHeroExit,{passive:true});
-    document.addEventListener('pointerdown',retryAfterGesture);
-    document.addEventListener('keydown',retryAfterGesture);
-    return ()=>{
-      window.removeEventListener('scroll',checkHeroExit);
-      document.removeEventListener('pointerdown',retryAfterGesture);
-      document.removeEventListener('keydown',retryAfterGesture);
-    };
+    checkHeroExit();
+    return ()=>window.removeEventListener('scroll',checkHeroExit);
   },[]);
+  useEffect(()=>{
+    if(!showMusicGate) return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    return ()=>{document.body.style.overflow=previous;};
+  },[showMusicGate]);
+  const startMusicGate=async()=>{
+    const audio=audioRef.current;
+    if(!audio) return;
+    audio.volume=0.8;
+    setVolume(0.8);
+    try{
+      await audio.play();
+      setPlaying(true);
+      setShowMusicGate(false);
+    }catch{
+      setPlaying(false);
+    }
+  };
   const toggleMusic=async()=>{
     const audio=audioRef.current;
     if(!audio) return;
@@ -325,6 +325,17 @@ export default function App() {
         <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(audioRef.current)audioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
       </div>
     </aside>
+    {showMusicGate&&<div className="music-gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="music-gate-title">
+      <div className="music-gate-card">
+        <span className="music-gate-eyebrow">Before you step inside</span>
+        <div className="music-gate-record"><img src="/music/cropped_circle_image.png" alt="Zaalima record cover"/><span><Music2 size={18}/></span></div>
+        <p className="music-gate-kicker">A little soundtrack for our story</p>
+        <h2 id="music-gate-title">First, let’s play <em>our song.</em></h2>
+        <p className="music-gate-copy">Press play, take a breath, and let the memories begin.</p>
+        <button className="music-gate-play" onClick={startMusicGate}><Play size={17} fill="currentColor"/> Play Zaalima <span>80% volume</span></button>
+        <small>The little universe opens after the music starts. ♡</small>
+      </div>
+    </div>}
     <nav className="top-nav"><a href="#home" className="brand-mark"><span>♡</span> 7 years of us</a></nav>
     <section className="hero" id="home">
       <motion.div className="orbit orbit-one" animate={{rotate:360}} transition={{duration:55,repeat:Infinity,ease:'linear'}}/>
