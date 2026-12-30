@@ -244,6 +244,8 @@ function Letter() {
 
 export default function App() {
   const audioRef=useRef(null);
+  const perfectAudioRef=useRef(null);
+  const [activeSong,setActiveSong]=useState('zaalima');
   const [playing,setPlaying]=useState(false);
   const [showMusicGate,setShowMusicGate]=useState(false);
   const [volume,setVolume]=useState(0.72);
@@ -251,6 +253,21 @@ export default function App() {
   const [duration,setDuration]=useState(0);
   const [playerPosition,setPlayerPosition]=useState(null);
   const dragState=useRef(null);
+  const songTouchStart=useRef(null);
+  const songWasPlaying=useRef(false);
+  const songMeta={zaalima:{title:'Zaalima',artist:'Arijit Singh',src:'/music/zaalima-full.mp3',cover:'/music/cropped_circle_image.png'},perfect:{title:'Perfect',artist:'Ed Sheeran',src:'/music/Ed%20Sheeran%20-%20Perfect%20(Lyrics)%2048KBPS.mp3',cover:'/images/perfect.png'}};
+  const activeAudio=()=>activeSong==='perfect'?perfectAudioRef.current:audioRef.current;
+  const chooseSong=async(next,shouldPlay=true)=>{
+    if(next===activeSong) return;
+    const old=activeAudio();
+    const wasPlaying=shouldPlay && old && !old.paused;
+    if(old) old.pause();
+    setActiveSong(next);
+    const target=next==='perfect'?perfectAudioRef.current:audioRef.current;
+    if(target){target.volume=volume;if(wasPlaying){try{await target.play();setPlaying(true);}catch{setPlaying(false);}}else setPlaying(false);}
+  };
+  const handleSongTouchStart=e=>{songTouchStart.current=e.touches[0].clientX;};
+  const handleSongTouchEnd=e=>{if(songTouchStart.current===null)return;const dx=e.changedTouches[0].clientX-songTouchStart.current;if(Math.abs(dx)>45)chooseSong(dx<0?'perfect':'zaalima');songTouchStart.current=null;};
   const startPlayerDrag=(event)=>{
     if(event.target.closest('button,input,label,a')) return;
     const rect=event.currentTarget.getBoundingClientRect();
@@ -291,9 +308,33 @@ export default function App() {
     document.body.style.overflow='hidden';
     return ()=>{document.body.style.overflow=previous;};
   },[showMusicGate]);
+  useEffect(()=>{
+    const section=document.getElementById('memories');
+    if(!section) return;
+    const check=async()=>{
+      const r=section.getBoundingClientRect();
+      const inSlideshow=r.top<window.innerHeight*.72 && r.bottom>window.innerHeight*.28;
+      if(inSlideshow && activeSong!=='perfect'){
+        const wasPlaying=audioRef.current && !audioRef.current.paused;
+        songWasPlaying.current=!!wasPlaying;
+        if(audioRef.current) audioRef.current.pause();
+        setActiveSong('perfect');
+        if(wasPlaying && perfectAudioRef.current){perfectAudioRef.current.volume=volume;try{await perfectAudioRef.current.play();setPlaying(true);}catch{setPlaying(false);}}
+      }else if(!inSlideshow && activeSong==='perfect'){
+        const wasPlaying=perfectAudioRef.current && !perfectAudioRef.current.paused;
+        if(perfectAudioRef.current) perfectAudioRef.current.pause();
+        setActiveSong('zaalima');
+        if(wasPlaying && audioRef.current){audioRef.current.volume=volume;try{await audioRef.current.play();setPlaying(true);}catch{setPlaying(false);}}
+      }
+    };
+    window.addEventListener('scroll',check,{passive:true});
+    check();
+    return ()=>window.removeEventListener('scroll',check);
+  },[activeSong,volume]);
   const startMusicGate=async()=>{
     const audio=audioRef.current;
     if(!audio) return;
+    setActiveSong('zaalima');
     audio.volume=0.8;
     setVolume(0.8);
     try{
@@ -305,7 +346,7 @@ export default function App() {
     }
   };
   const toggleMusic=async()=>{
-    const audio=audioRef.current;
+    const audio=activeAudio();
     if(!audio) return;
     audio.volume=volume;
     if(playing){audio.pause();setPlaying(false);return;}
@@ -313,16 +354,18 @@ export default function App() {
   };
   return <main className="app-shell">
     <Starfield/>
-    <audio ref={audioRef} src="/music/zaalima-full.mp3" preload="metadata" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onEnded={()=>setPlaying(false)} onPause={()=>setPlaying(false)} onPlay={()=>setPlaying(true)}/>
-    <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Zaalima music player" style={playerPosition?{left:playerPosition.left,top:playerPosition.top,right:'auto',bottom:'auto'}:undefined} onPointerDown={startPlayerDrag} onPointerMove={movePlayerDrag} onPointerUp={stopPlayerDrag} onPointerCancel={stopPlayerDrag}>
-      <button className="disc-button" onClick={toggleMusic} aria-label={playing?'Pause Zaalima':'Play Zaalima'}>
-        <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label"><img src="/music/cropped_circle_image.png" alt="Our Zaalima record cover"/></span></span>
+    <audio ref={audioRef} src="/music/zaalima-full.mp3" preload="metadata" onLoadedMetadata={e=>{if(activeSong==='zaalima')setDuration(e.currentTarget.duration||0);}} onTimeUpdate={e=>{if(activeSong==='zaalima')setCurrentTime(e.currentTarget.currentTime);}} onPause={()=>{if(activeSong==='zaalima' && activeSong!=='perfect')setPlaying(false);}} onPlay={()=>{if(activeSong==='zaalima')setPlaying(true);}}/>
+    <audio ref={perfectAudioRef} src="/music/Ed%20Sheeran%20-%20Perfect%20(Lyrics)%2048KBPS.mp3" preload="none" onLoadedMetadata={e=>{if(activeSong==='perfect')setDuration(e.currentTarget.duration||0);}} onTimeUpdate={e=>{if(activeSong==='perfect')setCurrentTime(e.currentTarget.currentTime);}} onPause={()=>{if(activeSong==='perfect')setPlaying(false);}} onPlay={()=>{if(activeSong==='perfect')setPlaying(true);}}/>
+    <aside id="music-player" className={'disc-player '+(playing?'is-playing':'')} aria-label="Song player. Swipe to change songs." onTouchStart={handleSongTouchStart} onTouchEnd={handleSongTouchEnd} style={playerPosition?{left:playerPosition.left,top:playerPosition.top,right:'auto',bottom:'auto'}:undefined} onPointerDown={startPlayerDrag} onPointerMove={movePlayerDrag} onPointerUp={stopPlayerDrag} onPointerCancel={stopPlayerDrag}>
+      <button className="disc-button" onClick={toggleMusic} aria-label={playing?'Pause '+songMeta[activeSong].title:'Play '+songMeta[activeSong].title}>
+        <span className="disc-art"><span className="disc-ring ring-one"/><span className="disc-ring ring-two"/><span className="disc-label"><img src={songMeta[activeSong].cover} alt={songMeta[activeSong].title+' album cover'}/></span></span>
         <span className="disc-play-icon">{playing?<Pause size={16} fill="currentColor"/>:<Play size={16} fill="currentColor"/>}</span>
       </button>
-      <div className="disc-details"><div className="disc-heading"><span>OUR SONG</span><b>{playing?'NOW PLAYING':'TAP ANYWHERE TO START'}</b></div><strong>Zaalima</strong><small>Arijit Singh · full song</small>
-        <input className="seek-control" aria-label="Seek through song" type="range" min="0" max={duration||0} step="0.1" value={Math.min(currentTime,duration||0)} disabled={!duration} onChange={e=>{const next=Number(e.target.value);setCurrentTime(next);if(audioRef.current)audioRef.current.currentTime=next;}}/>
+      <div className="disc-details"><div className="disc-heading"><span>OUR SONGS</span><b>{playing?'NOW PLAYING':'CHOOSE A SONG'}</b></div><strong>{songMeta[activeSong].title}</strong><small>{songMeta[activeSong].artist}</small>
+        <div className="song-switch"><button onClick={()=>chooseSong('zaalima')} className={activeSong==='zaalima'?'selected':''}>Zaalima</button><span>·</span><button onClick={()=>chooseSong('perfect')} className={activeSong==='perfect'?'selected':''}>Perfect</button><span className="song-swipe-hint">swipe ↔</span></div>
+        <input className="seek-control" aria-label="Seek through song" type="range" min="0" max={duration||0} step="0.1" value={Math.min(currentTime,duration||0)} disabled={!duration} onChange={e=>{const next=Number(e.target.value);setCurrentTime(next);const audio=activeAudio();if(audio)audio.currentTime=next;}}/>
         <div className="track-time"><span>{Math.floor(currentTime/60)}:{String(Math.floor(currentTime%60)).padStart(2,'0')}</span><span>{Math.floor(duration/60)}:{String(Math.floor(duration%60)).padStart(2,'0')}</span></div>
-        <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(audioRef.current)audioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
+        <label className="volume-control"><Volume2 size={14}/><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);audioRef.current.volume=v;perfectAudioRef.current.volume=v;}}/><span>{Math.round(volume*100)}%</span></label>
       </div>
     </aside>
     {showMusicGate&&<div className="music-gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="music-gate-title">
