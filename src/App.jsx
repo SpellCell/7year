@@ -86,14 +86,14 @@ function MemoryWheel() {
   const images = Array.from({length:14},(_,i)=>i+1);
   useEffect(()=>{
     if(paused) return;
-    const timer = window.setInterval(()=>setActive(v=>(v+1)%images.length),3600);
+    const timer = window.setInterval(()=>setActive(v=>(v+1)%images.length),2000);
     return ()=>window.clearInterval(timer);
   },[paused]);
   const move = direction => setActive(v=>(v+direction+images.length)%images.length);
   return <section className="section memory-wheel-section" id="memories">
     <div className="section-heading">
       <span className="eyebrow">Fourteen little glimpses</span>
-      <h2>A wheel full of <em>you.</em></h2>
+      <h2>Versions of u which <em>I have in my mind.</em></h2>
       <p>Every frame, a favourite kind of beautiful.</p>
     </div>
     <div className="memory-wheel" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={()=>setPaused(true)} onTouchEnd={()=>setPaused(false)}>
