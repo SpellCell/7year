@@ -42,50 +42,27 @@ function TimerSection() {
 }
 
 function FloatingFilmStrip() {
-  const [active,setActive] = useState(0);
-  const [paused,setPaused] = useState(false);
-  const touchStart = useRef(null);
   const videos = useRef([]);
-  const move = direction => setActive(v=>(v+direction+4)%4);
-  useEffect(()=>{
-    videos.current.forEach((video,index)=>{
-      if(!video) return;
-      if(index===active && !paused) video.play().catch(()=>{});
-      else video.pause();
-    });
-  },[active,paused]);
-  const onEnded = () => setActive(v=>(v+1)%4);
-  const onStart = e => {touchStart.current=e.touches[0].clientX;setPaused(true)};
-  const onEnd = e => {
-    if(touchStart.current!==null){
-      const delta=e.changedTouches[0].clientX-touchStart.current;
-      if(Math.abs(delta)>40) move(delta<0?1:-1);
-    }
-    touchStart.current=null;setPaused(false);
-  };
   return <section className="film-strip-section" id="our-film">
     <div className="section-heading">
       <span className="eyebrow">A few moments in motion</span>
-      <h2>Little scenes, <em>one story.</em></h2>
-      <p>Four pieces of us, playing like a film that never gets old.</p>
+      <h2>Four moments, <em>one little universe.</em></h2>
+      <p>Little pieces of us, all playing together.</p>
     </div>
-    <div className="floating-film-stage" onTouchStart={onStart} onTouchEnd={onEnd}>
-      <div className="film-orbit-glow" aria-hidden="true"/>
-      <div className="floating-film-track">
-        {[0,1,2,3].map(index=>{
-          const raw=index-active;
-          const offset=raw>1?raw-4:raw< -2?raw+4:raw;
-          return <button type="button" key={index} className={'film-frame film-frame-'+offset+(offset===0?' film-frame-active':'')} onClick={()=>setActive(index)} aria-label={'Play video '+(index+1)} style={{'--film-offset':offset}}>
-            <span className="film-sprockets film-sprockets-top" aria-hidden="true">{Array.from({length:8},(_,n)=><i key={n}/>)}</span>
-            <span className="film-video-glass">
-              <video ref={el=>videos.current[index]=el} src={'/video/'+(index+1)+'.mp4'} muted playsInline preload={Math.abs(offset)<=1?'auto':'metadata'} onEnded={offset===0?onEnded:undefined}/>
-              <span className="film-reflection" aria-hidden="true"/>
-            </span>
-            <span className="film-sprockets film-sprockets-bottom" aria-hidden="true">{Array.from({length:8},(_,n)=><i key={n}/>)}</span>
-          </button>;
-        })}
+    <div className="film-gallery">
+      <div className="film-gallery-glow" aria-hidden="true"/>
+      <div className="film-gallery-rail" aria-hidden="true"/>
+      <div className="film-gallery-grid">
+        {[1,2,3,4].map((number,index)=><div className={'film-gallery-card film-gallery-card-'+number} key={number}>
+          <div className="film-gallery-holes" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</div>
+          <div className="film-gallery-screen">
+            <video ref={el=>videos.current[index]=el} src={'/video/'+number+'.mp4'} autoPlay muted loop playsInline preload="auto"/>
+            <span className="film-gallery-glass" aria-hidden="true"/>
+          </div>
+          <div className="film-gallery-holes film-gallery-holes-bottom" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</div>
+        </div>)}
       </div>
-      <div className="film-hint">Swipe to move through our little film <span>↔</span></div>
+      <div className="film-gallery-caption"><span/> OUR LITTLE FILM <span/></div>
     </div>
   </section>;
 }
