@@ -63,15 +63,27 @@ function useNearViewport(rootMargin='700px') {
 function FloatingFilmStrip() {
   const videos = useRef([]);
   const [stageRef,isNear] = useNearViewport('700px');
+  const [rotation,setRotation] = useState(0);
+  const drag = useRef(null);
+  const onFilmPointerDown = event => {
+    drag.current={x:event.clientX,rotation};
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onFilmPointerMove = event => {
+    if(!drag.current) return;
+    const delta=event.clientX-drag.current.x;
+    setRotation(drag.current.rotation+delta*.55);
+  };
+  const onFilmPointerUp = () => { drag.current=null; };
   return <section className="film-strip-section" id="our-film" ref={stageRef}>
     <div className="section-heading">
       <span className="eyebrow">A few moments in motion</span>
       <h2>Five moments, <em>one little universe.</em></h2>
       <p>Little pieces of you, circling back forever.</p>
     </div>
-    <div className="film-orbit-stage">
+    <div className="film-orbit-stage" onPointerDown={onFilmPointerDown} onPointerMove={onFilmPointerMove} onPointerUp={onFilmPointerUp} onPointerCancel={onFilmPointerUp}>
       <div className="film-orbit-halo" aria-hidden="true"/>
-      <div className="film-orbit-ring">
+      <div className="film-orbit-ring" style={{animationDelay:(-((rotation%360+360)%360)/360*28)+'s'}}>
         {[1,2,3,4,5].map((number,index)=><div className="film-orbit-card" key={number} style={{'--film-angle':(index*72)+'deg'}}>
           <div className="film-orbit-holes" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
           <div className="film-orbit-screen">
@@ -259,24 +271,33 @@ export default function App() {
   };
   useEffect(()=>{
     const audio=audioRef.current;
-    if(!audio) return;
-    audio.volume=volume;
-    audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));
-
-    // Browsers block audible autoplay until the visitor interacts.
-    // Start the song on the first interaction anywhere outside the player.
-    const startAfterInteraction=(event)=>{
-      if(event.target?.closest?.('#music-player')) return;
-      audio.volume=volume;
-      audio.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));
-      document.removeEventListener('pointerdown',startAfterInteraction);
-      document.removeEventListener('keydown',startAfterInteraction);
+    const hero=document.getElementById('home');
+    if(!audio || !hero) return;
+    let started=false;
+    const startSong=()=>{
+      if(started) return;
+      started=true;
+      audio.volume=0.8;
+      setVolume(0.8);
+      audio.play().then(()=>setPlaying(true)).catch(()=>{
+        // If the browser blocks scroll-triggered playback, the first tap can retry.
+        started=false;
+      });
     };
-    document.addEventListener('pointerdown',startAfterInteraction);
-    document.addEventListener('keydown',startAfterInteraction);
+    const checkHeroExit=()=>{
+      const rect=hero.getBoundingClientRect();
+      if(rect.bottom<=window.innerHeight*0.18) startSong();
+    };
+    window.addEventListener('scroll',checkHeroExit,{passive:true});
+    const retryOnGesture=()=>{
+      if(!started && window.scrollY>hero.offsetHeight*0.45) startSong();
+    };
+    document.addEventListener('pointerdown',retryOnGesture,{once:true});
+    document.addEventListener('keydown',retryOnGesture,{once:true});
     return ()=>{
-      document.removeEventListener('pointerdown',startAfterInteraction);
-      document.removeEventListener('keydown',startAfterInteraction);
+      window.removeEventListener('scroll',checkHeroExit);
+      document.removeEventListener('pointerdown',retryOnGesture);
+      document.removeEventListener('keydown',retryOnGesture);
     };
   },[]);
   const toggleMusic=async()=>{
