@@ -46,13 +46,13 @@ function FloatingFilmStrip() {
   return <section className="film-strip-section" id="our-film">
     <div className="section-heading">
       <span className="eyebrow">A few moments in motion</span>
-      <h2>Four moments, <em>one little universe.</em></h2>
-      <p>Little pieces of us, circling back forever.</p>
+      <h2>Five moments, <em>one little universe.</em></h2>
+      <p>Little pieces of you, circling back forever.</p>
     </div>
     <div className="film-orbit-stage">
       <div className="film-orbit-halo" aria-hidden="true"/>
       <div className="film-orbit-ring">
-        {[1,2,3,4].map((number,index)=><div className="film-orbit-card" key={number} style={{'--film-angle':(index*90)+'deg'}}>
+        {[1,2,3,4,5].map((number,index)=><div className="film-orbit-card" key={number} style={{'--film-angle':(index*72)+'deg'}}>
           <div className="film-orbit-holes" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
           <div className="film-orbit-screen">
             <video ref={el=>videos.current[index]=el} src={'/video/'+number+'.mp4'} autoPlay muted loop playsInline preload="auto"/>
@@ -61,7 +61,7 @@ function FloatingFilmStrip() {
           <div className="film-orbit-holes film-orbit-holes-bottom" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
         </div>)}
       </div>
-      <div className="film-orbit-caption"><span/> OUR LITTLE FILM <span/></div>
+      <div className="film-orbit-caption"><span/> YOUR LITTLE FILM <span/></div>
     </div>
   </section>;
 }
@@ -69,7 +69,7 @@ function FloatingFilmStrip() {
 function HeartWords() {
   const [active,setActive]=useState(null);
   return <section className="section heart-section" id="little-things">
-    <div className="section-heading"><span className="eyebrow">Our very own vocabulary</span><h2>Some words only <em>we understand.</em></h2><p>Tap a little word. You know why it matters.</p></div>
+    <div className="section-heading"><span className="eyebrow">Your very own vocabulary</span><h2>Some words only <em>we understand.</em></h2><p>Tap a little word. You know why it matters.</p></div>
     <div className="heart-stage">
       <motion.div className="heart-halo" animate={{scale:[1,1.12,1],opacity:[.35,.65,.35]}} transition={{duration:4,repeat:Infinity}}/>
       <motion.div className="glass-heart" animate={{y:[0,-9,0],rotate:[-1.5,1.5,-1.5]}} transition={{duration:6,repeat:Infinity,ease:'easeInOut'}}>
