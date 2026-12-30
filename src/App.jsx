@@ -89,14 +89,27 @@ function MemoryWheel() {
     const timer = window.setInterval(()=>setActive(v=>(v+1)%images.length),2000);
     return ()=>window.clearInterval(timer);
   },[paused]);
+  const touchStartX = useRef(null);
   const move = direction => setActive(v=>(v+direction+images.length)%images.length);
+  const handleWheelTouchStart = event => {
+    touchStartX.current = event.touches[0].clientX;
+    setPaused(true);
+  };
+  const handleWheelTouchEnd = event => {
+    if (touchStartX.current !== null) {
+      const delta = event.changedTouches[0].clientX - touchStartX.current;
+      if (Math.abs(delta) > 45) move(delta < 0 ? 1 : -1);
+    }
+    touchStartX.current = null;
+    setPaused(false);
+  };
   return <section className="section memory-wheel-section" id="memories">
     <div className="section-heading">
       <span className="eyebrow">Fourteen little glimpses</span>
       <h2>Versions of u which <em>I have in my mind.</em></h2>
       <p>Every frame, a favourite kind of beautiful.</p>
     </div>
-    <div className="memory-wheel" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={()=>setPaused(true)} onTouchEnd={()=>setPaused(false)}>
+    <div className="memory-wheel" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={handleWheelTouchStart} onTouchEnd={handleWheelTouchEnd}>
       <div className="wheel-orbit" aria-hidden="true"/>
       <div className="wheel-glow" aria-hidden="true"/>
       {[-2,-1,0,1,2].map(offset=>{
