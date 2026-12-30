@@ -101,7 +101,7 @@ function MemoryWheel() {
       <div className="wheel-glow" aria-hidden="true"/>
       {[-2,-1,0,1,2].map(offset=>{
         const index=(active+offset+images.length)%images.length;
-        return <button key={index} className={'wheel-card '+(offset===0?'is-active':'')} style={{'--wheel-offset':offset}} onClick={()=>offset===0?setPaused(v=>!v):setActive(index)} aria-label={offset===0?'Pause or resume slideshow':`Show memory ${index+1}`}>
+        return <button key={index} className={'wheel-card wheel-card-'+offset+' '+(offset===0?'is-active':'')} style={{left:(50+offset*19)+'%'}} onClick={()=>offset===0?setPaused(v=>!v):setActive(index)} aria-label={offset===0?'Pause or resume slideshow':`Show memory ${index+1}`}>
           <span className="wheel-card-glass"/>
           <img src={`/images/her/${index+1}.jpg`} alt={`Memory ${index+1}`} loading={Math.abs(offset)>1?'lazy':'eager'}/>
           <span className="wheel-card-number">{String(index+1).padStart(2,'0')}</span>
