@@ -80,6 +80,43 @@ function HeartWords() {
   </section>;
 }
 
+function MemoryWheel() {
+  const [active,setActive] = useState(0);
+  const [paused,setPaused] = useState(false);
+  const images = Array.from({length:14},(_,i)=>i+1);
+  useEffect(()=>{
+    if(paused) return;
+    const timer = window.setInterval(()=>setActive(v=>(v+1)%images.length),3600);
+    return ()=>window.clearInterval(timer);
+  },[paused]);
+  const move = direction => setActive(v=>(v+direction+images.length)%images.length);
+  return <section className="section memory-wheel-section" id="memories">
+    <div className="section-heading">
+      <span className="eyebrow">Fourteen little glimpses</span>
+      <h2>A wheel full of <em>you.</em></h2>
+      <p>Every frame, a favourite kind of beautiful.</p>
+    </div>
+    <div className="memory-wheel" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={()=>setPaused(true)} onTouchEnd={()=>setPaused(false)}>
+      <div className="wheel-orbit" aria-hidden="true"/>
+      <div className="wheel-glow" aria-hidden="true"/>
+      {[-2,-1,0,1,2].map(offset=>{
+        const index=(active+offset+images.length)%images.length;
+        return <button key={index} className={'wheel-card '+(offset===0?'is-active':'')} style={{'--wheel-offset':offset}} onClick={()=>offset===0?setPaused(v=>!v):setActive(index)} aria-label={offset===0?'Pause or resume slideshow':`Show memory ${index+1}`}>
+          <span className="wheel-card-glass"/>
+          <img src={`/images/her/${index+1}.jpg`} alt={`Memory ${index+1}`} loading={Math.abs(offset)>1?'lazy':'eager'}/>
+          <span className="wheel-card-number">{String(index+1).padStart(2,'0')}</span>
+        </button>;
+      })}
+      <div className="wheel-controls">
+        <button onClick={()=>move(-1)} aria-label="Previous memory"><ArrowLeft size={17}/></button>
+        <span>{String(active+1).padStart(2,'0')} <i>/</i> 14</span>
+        <button onClick={()=>move(1)} aria-label="Next memory"><ArrowRight size={17}/></button>
+      </div>
+    </div>
+    <p className="wheel-caption">A little orbit of memories, always coming back to you. ♡</p>
+  </section>;
+}
+
 function VintageTV() {
   return <section className="tv-section" id="memory-film">
     <div className="section-heading">
@@ -227,7 +264,7 @@ export default function App() {
         <motion.a href="#time" className="enter-link" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.55}}>Enter our little universe <ArrowDown size={15}/></motion.a>
       </div><span className="hero-footnote"><Sparkles size={12}/> a story still being written</span>
     </section>
-    <VintageTV/><TimerSection/><HeartWords/><Letter/>
+    <VintageTV/><TimerSection/><HeartWords/><MemoryWheel/><Letter/>
     <footer className="final-section"><div className="footer-stars">✦　·　✧　·　✦</div><Heart className="footer-heart" fill="currentColor" size={24}/><p className="eyebrow">The best is still ahead</p><h2>My favourite part is<br/><em>that it’s still us.</em></h2><p className="footer-note">Seven years behind us. A lifetime of little moments ahead.</p><div className="footer-date">28 · 12 · 2019 <span>♡</span> always</div></footer>
   </main>;
 }
