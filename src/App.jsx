@@ -107,39 +107,33 @@ function HeartWords() {
 
 function MemoryWheel() {
   const [active,setActive] = useState(0);
-  const [paused,setPaused] = useState(false);
   const images = Array.from({length:16},(_,i)=>i+1);
   useEffect(()=>{
-    if(paused) return;
     const timer = window.setInterval(()=>setActive(v=>(v+1)%images.length),2000);
     return ()=>window.clearInterval(timer);
-  },[paused]);
+  },[]);
   const touchStartX = useRef(null);
   const move = direction => setActive(v=>(v+direction+images.length)%images.length);
-  const handleWheelTouchStart = event => {
-    touchStartX.current = event.touches[0].clientX;
-    setPaused(true);
-  };
+  const handleWheelTouchStart = event => { touchStartX.current=event.touches[0].clientX; };
   const handleWheelTouchEnd = event => {
-    if (touchStartX.current !== null) {
-      const delta = event.changedTouches[0].clientX - touchStartX.current;
-      if (Math.abs(delta) > 45) move(delta < 0 ? 1 : -1);
+    if(touchStartX.current!==null){
+      const delta=event.changedTouches[0].clientX-touchStartX.current;
+      if(Math.abs(delta)>45) move(delta<0?1:-1);
     }
-    touchStartX.current = null;
-    setPaused(false);
+    touchStartX.current=null;
   };
   return <section className="section memory-wheel-section" id="memories">
     <div className="section-heading">
-      <span className="eyebrow">Fourteen little glimpses</span>
+      <span className="eyebrow">Sixteen little glimpses</span>
       <h2>Versions of u which <em>I have in my mind.</em></h2>
       <p>Every frame, a favourite kind of beautiful.</p>
     </div>
-    <div className="memory-wheel" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={handleWheelTouchStart} onTouchEnd={handleWheelTouchEnd}>
+    <div className="memory-wheel" onTouchStart={handleWheelTouchStart} onTouchEnd={handleWheelTouchEnd}>
       <div className="wheel-orbit" aria-hidden="true"/>
       <div className="wheel-glow" aria-hidden="true"/>
       {[-2,-1,0,1,2].map(offset=>{
         const index=(active+offset+images.length)%images.length;
-        return <button key={index} className={'wheel-card wheel-card-'+offset+' '+(offset===0?'is-active':'')} style={{left:(50+offset*19)+'%'}} onClick={()=>offset===0?setPaused(v=>!v):setActive(index)} aria-label={offset===0?'Pause or resume slideshow':`Show memory ${index+1}`}>
+        return <button key={index} className={'wheel-card wheel-card-'+offset+' '+(offset===0?'is-active':'')} style={{left:(50+offset*19)+'%'}} onClick={()=>setActive(index)} aria-label={`Show memory ${index+1}`}>
           <span className="wheel-card-glass"/>
           <img src={`/images/her/${index+1}.jpg`} alt={`Memory ${index+1}`} loading="eager" decoding="async" fetchPriority={offset===0?'high':'auto'}/>
         </button>;
