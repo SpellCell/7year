@@ -201,3 +201,11 @@
 .music-gate-card h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,5.4vw,49px);font-weight:500;line-height:1.08;letter-spacing:-.045em;text-wrap:balance;text-shadow:0 2px 22px rgba(186,180,255,.16)}
 .music-gate-card h2 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;color:#b8e4ff;text-shadow:0 0 18px rgba(154,211,255,.35)}
 @media(max-width:480px){.music-gate-card h2{font-size:clamp(32px,9vw,42px);line-height:1.1}}
+
+/* Two-song glass player selector */
+.song-switch{display:flex;align-items:center;gap:7px;margin-top:5px;color:rgba(210,207,235,.5);font-size:8px}
+.song-switch button{border:0;background:transparent;padding:2px 0;color:#aaa6c6;font-size:8px;cursor:pointer;transition:color .2s,text-shadow .2s}
+.song-switch button.selected{color:#c9e8ff;text-shadow:0 0 10px rgba(158,211,255,.65)}
+.song-swipe-hint{margin-left:auto;color:#8f8ba9;font-size:7px;letter-spacing:.04em}
+#music-player{touch-action:pan-y}
+@media(max-width:620px){.disc-player{touch-action:pan-y}.song-switch{margin-top:4px}.song-switch button{font-size:9px}}
