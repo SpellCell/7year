@@ -119,3 +119,27 @@
 .film-reflection{position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.15),transparent 34%,transparent 75%,rgba(176,198,255,.1));box-shadow:inset 0 0 18px rgba(255,255,255,.07)}
 .film-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#bdb6d7;font:18px 'Caveat',cursive;letter-spacing:.02em}.film-hint span{padding-left:7px;color:#c9c6ed}
 @media(max-width:620px){.film-strip-section{width:calc(100% - 18px);padding:45px 0 58px}.floating-film-stage{height:310px}.film-frame{width:clamp(170px,54vw,230px);height:clamp(125px,39vw,175px);padding:10px 8px}.film-frame-1{transform:translate(calc(-50% + 155px),-50%) rotateY(-22deg) rotateZ(3deg) scale(.8)}.film-frame--1{transform:translate(calc(-50% - 155px),-50%) rotateY(22deg) rotateZ(-3deg) scale(.8)}.film-frame-2{transform:translate(calc(-50% + 285px),-50%) rotateY(-32deg) scale(.65)}.film-frame--2{transform:translate(calc(-50% - 285px),-50%) rotateY(32deg) scale(.65)}.film-sprockets i{width:7px;height:4px}.film-hint{font-size:16px}}
+
+/* Refined floating film gallery — four videos play together */
+.film-strip-section{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:76px 0 88px;position:relative}
+.film-strip-section .section-heading{margin-bottom:42px}
+.film-gallery{position:relative;padding:34px 0 20px;isolation:isolate}
+.film-gallery-glow{position:absolute;z-index:-2;left:10%;right:10%;top:10%;height:75%;border-radius:50%;background:radial-gradient(ellipse,rgba(125,151,226,.22),rgba(122,104,192,.08) 48%,transparent 75%);filter:blur(34px)}
+.film-gallery-rail{position:absolute;z-index:-1;left:2%;right:2%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(187,201,255,.38),rgba(216,205,255,.55),rgba(187,201,255,.38),transparent);box-shadow:0 0 22px rgba(160,180,255,.22)}
+.film-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:18px;perspective:1200px}
+.film-gallery-card{position:relative;min-width:0;padding:15px 10px;border:1px solid rgba(224,230,255,.34);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(133,143,194,.1) 42%,rgba(25,28,61,.56));box-shadow:0 20px 48px rgba(4,5,25,.27),inset 0 1px rgba(255,255,255,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:film-float 5.8s ease-in-out infinite;transform:translateY(0) rotateY(-3deg)}
+.film-gallery-card:nth-child(2){animation-delay:-1.4s;transform:translateY(9px) rotateY(2deg)}
+.film-gallery-card:nth-child(3){animation-delay:-2.8s;transform:translateY(-5px) rotateY(-2deg)}
+.film-gallery-card:nth-child(4){animation-delay:-4.2s;transform:translateY(7px) rotateY(3deg)}
+@keyframes film-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.film-gallery-screen{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:#080a18;box-shadow:inset 0 0 24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+.film-gallery-screen video{display:block;width:100%;height:100%;object-fit:cover}
+.film-gallery-glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(128deg,rgba(255,255,255,.18),transparent 28%,transparent 72%,rgba(183,199,255,.12));box-shadow:inset 0 0 22px rgba(255,255,255,.07)}
+.film-gallery-holes{position:absolute;left:13px;right:13px;top:4px;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
+.film-gallery-holes-bottom{top:auto;bottom:4px}
+.film-gallery-holes i{width:9px;height:5px;border-radius:2px;background:rgba(9,11,30,.82);border:1px solid rgba(229,233,255,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.55)}
+.film-gallery-caption{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:29px;color:#bcb6d7;font-size:8px;letter-spacing:.24em}
+.film-gallery-caption span{width:42px;height:1px;background:linear-gradient(90deg,transparent,rgba(198,202,255,.6))}
+.film-gallery-caption span:last-child{transform:rotate(180deg)}
+@media(max-width:760px){.film-strip-section{width:calc(100% - 30px);padding:54px 0 68px}.film-strip-section .section-heading{margin-bottom:27px}.film-gallery{padding:22px 0 10px}.film-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.film-gallery-card{padding:11px 8px;border-radius:12px}.film-gallery-screen{aspect-ratio:4/5}.film-gallery-holes{left:10px;right:10px}.film-gallery-holes i{width:7px;height:4px}.film-gallery-caption{margin-top:22px;font-size:7px;letter-spacing:.18em}}
+@media(prefers-reduced-motion:reduce){.film-gallery-card{animation:none}}
