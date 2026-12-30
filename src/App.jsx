@@ -41,9 +41,29 @@ function TimerSection() {
   </section>;
 }
 
+function useNearViewport(rootMargin='700px') {
+  const targetRef = useRef(null);
+  const [isNear,setIsNear] = useState(false);
+  useEffect(()=>{
+    const node=targetRef.current;
+    if(!node || isNear) return;
+    if(typeof IntersectionObserver==='undefined'){setIsNear(true);return;}
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        setIsNear(true);
+        observer.disconnect();
+      }
+    },{rootMargin});
+    observer.observe(node);
+    return ()=>observer.disconnect();
+  },[isNear,rootMargin]);
+  return [targetRef,isNear];
+}
+
 function FloatingFilmStrip() {
   const videos = useRef([]);
-  return <section className="film-strip-section" id="our-film">
+  const [stageRef,isNear] = useNearViewport('700px');
+  return <section className="film-strip-section" id="our-film" ref={stageRef}>
     <div className="section-heading">
       <span className="eyebrow">A few moments in motion</span>
       <h2>Five moments, <em>one little universe.</em></h2>
@@ -55,7 +75,7 @@ function FloatingFilmStrip() {
         {[1,2,3,4,5].map((number,index)=><div className="film-orbit-card" key={number} style={{'--film-angle':(index*72)+'deg'}}>
           <div className="film-orbit-holes" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
           <div className="film-orbit-screen">
-            <video ref={el=>videos.current[index]=el} src={'/video/'+number+'.mp4'} autoPlay muted loop playsInline preload="auto"/>
+            <video ref={el=>videos.current[index]=el} src={isNear?'/video/'+number+'.mp4':undefined} autoPlay={isNear} muted loop playsInline preload={isNear?'auto':'none'}/>
             <span className="film-orbit-glass" aria-hidden="true"/>
           </div>
           <div className="film-orbit-holes film-orbit-holes-bottom" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
@@ -144,7 +164,8 @@ function MemoryWheel() {
 }
 
 function VintageTV() {
-  return <section className="tv-section" id="memory-film">
+  const [tvRef,isNear] = useNearViewport('700px');
+  return <section className="tv-section" id="memory-film" ref={tvRef}>
     <div className="section-heading">
       <span className="eyebrow">A little moving memory</span>
       <h2>One more moment to <em>keep forever.</em></h2>
@@ -155,7 +176,7 @@ function VintageTV() {
         <div className="tv-zoom-stage">
           <img className="tv-photo" src="/images/gettyimages-2196173415-640x640.jpg" alt="A vintage television in a mysterious forest" />
           <div className="tv-video-window">
-            <video className="tv-video" src="/music/ascii_horror_video_2.mp4" autoPlay muted loop playsInline preload="auto" aria-label="A looping anniversary memory video" />
+            <video className="tv-video" src={isNear?"/music/ascii_horror_video_2.mp4":undefined} autoPlay={isNear} muted loop playsInline preload={isNear?'auto':'none'} aria-label="A looping anniversary memory video" />
             <span className="tv-glass-glare" aria-hidden="true"/>
             <span className="tv-scanlines" aria-hidden="true"/>
           </div>
