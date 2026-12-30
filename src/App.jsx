@@ -257,7 +257,7 @@ export default function App() {
   const pointerSwipeStart=useRef(null);
   const manualSongChoice=useRef(false);
   const slideshowActive=useRef(false);
-  const songMeta={zaalima:{title:'Zaalima',artist:'Arijit Singh',src:'/music/zaalima-full.mp3',cover:'/music/cropped_circle_image.png'},perfect:{title:'Perfect',artist:'Ed Sheeran',src:'/music/Ed%20Sheeran%20-%20Perfect%20(Lyrics)%2048KBPS.mp3',cover:'/images/perfect.png'}};
+  const songMeta={zaalima:{title:'Zaalima',artist:'Arijit Singh',src:'/music/zaalima-full.mp3',cover:'/music/cropped_circle_image.png'},perfect:{title:'Perfect',artist:'Ed Sheeran',src:'/music/Ed%20Sheeran%20-%20Perfect%20(Lyrics)%2048KBPS.mp3',cover:'/images/perfect-2.png'}};
   const activeAudio=()=>activeSong==='perfect'?perfectAudioRef.current:audioRef.current;
   const chooseSong=async(next,shouldPlay=true)=>{
     manualSongChoice.current=true;
